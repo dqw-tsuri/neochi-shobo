@@ -1,0 +1,53 @@
+name: 寝落ち書房（YouTube）を自動で作る
+
+on:
+  push:
+    branches: [main]
+    paths: [youtube/neochi/episodes/**]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: neochi
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-latest
+        ports:
+          - 50021:50021
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main  # 待っていた回が古いコミットで動くと、できた回を作り直してしまうので、いつも最新で
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 道具を入れる（日本語フォント・画像）
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-cjk-extra ffmpeg >/dev/null
+          pip install -q pillow
+      - name: 本文を取る・組み立てる
+        id: make
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/neochi.py auto
+      - name: 結果を保存
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add youtube/neochi/
+          git diff --cached --quiet || (git commit -m "寝落ち書房: 自動制作の結果" && for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && exit 0; sleep $((i*4)); done; exit 1)
+      - name: まだ組み立てる回があれば、もう一度動く
+        if: steps.make.outputs.more == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/neochi.yml/dispatches -f ref=main

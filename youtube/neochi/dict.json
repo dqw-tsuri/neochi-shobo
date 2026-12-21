@@ -1,0 +1,681 @@
+[
+ {
+  "surface": "子狐",
+  "pronunciation": "コギツネ",
+  "accent_type": 2
+ },
+ {
+  "surface": "きたかた",
+  "pronunciation": "キタカタ",
+  "accent_type": 0
+ },
+ {
+  "surface": "かあいい",
+  "pronunciation": "カアイイ",
+  "accent_type": 3
+ },
+ {
+  "surface": "杜子春",
+  "pronunciation": "トシシュン",
+  "accent_type": 2
+ },
+ {
+  "surface": "やせうま",
+  "pronunciation": "ヤセウマ",
+  "accent_type": 0
+ },
+ {
+  "surface": "がびさん",
+  "pronunciation": "ガビサン",
+  "accent_type": 1
+ },
+ {
+  "surface": "おうち",
+  "pronunciation": "オウチ",
+  "accent_type": 0
+ },
+ {
+  "surface": "一番星",
+  "pronunciation": "イチバンボシ",
+  "accent_type": 3
+ },
+ {
+  "surface": "まど",
+  "pronunciation": "マド",
+  "accent_type": 1
+ },
+ {
+  "surface": "とししゅん",
+  "pronunciation": "トシシュン",
+  "accent_type": 2,
+  "word_type": "PROPER_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "てっかんし",
+  "pronunciation": "テッカンシ",
+  "accent_type": 3,
+  "word_type": "PROPER_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "えんまだいおう",
+  "pronunciation": "エンマダイオー",
+  "accent_type": 4,
+  "word_type": "PROPER_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "もへい",
+  "pronunciation": "モヘイ",
+  "accent_type": 1,
+  "word_type": "PROPER_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "ひょうじゅう",
+  "pronunciation": "ヒョージュー",
+  "accent_type": 1,
+  "word_type": "PROPER_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "おおあらし",
+  "pronunciation": "オオアラシ",
+  "accent_type": 3,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "ぬすとぎつね",
+  "pronunciation": "ヌストギツネ",
+  "accent_type": 4,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "おひる",
+  "pronunciation": "オヒル",
+  "accent_type": 2,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "おきょう",
+  "pronunciation": "オキョー",
+  "accent_type": 0,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "よかぜ",
+  "pronunciation": "ヨカゼ",
+  "accent_type": 0,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "もくねん",
+  "pronunciation": "モクネン",
+  "accent_type": 0,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "にさんにち",
+  "pronunciation": "ニサンニチ",
+  "accent_type": 0,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "にさんぼん",
+  "pronunciation": "ニサンボン",
+  "accent_type": 0,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "ごろっぴき",
+  "pronunciation": "ゴロッピキ",
+  "accent_type": 0,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "にひき",
+  "pronunciation": "ニヒキ",
+  "accent_type": 1,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "にど",
+  "pronunciation": "ニド",
+  "accent_type": 1,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "ごん狐",
+  "pronunciation": "ゴンギツネ",
+  "accent_type": 3,
+  "word_type": "PROPER_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "ごんぎつね",
+  "pronunciation": "ゴンギツネ",
+  "accent_type": 3,
+  "word_type": "PROPER_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "かない",
+  "pronunciation": "カナイ",
+  "accent_type": 1,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "しんべえ",
+  "pronunciation": "シンベエ",
+  "accent_type": 1,
+  "word_type": "PROPER_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "そうれつ",
+  "pronunciation": "ソーレツ",
+  "accent_type": 0,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "つつぐち",
+  "pronunciation": "ツツグチ",
+  "accent_type": 0,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "おもわっしゃって",
+  "pronunciation": "オモワッシャッテ",
+  "accent_type": 0,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "たけづえ",
+  "pronunciation": "タケズエ",
+  "accent_type": 2,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "ほっかい",
+  "pronunciation": "ホッカイ",
+  "accent_type": 0,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "どうていこ",
+  "pronunciation": "ドーテーコ",
+  "accent_type": 3,
+  "word_type": "PROPER_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "しとだる",
+  "pronunciation": "シトダル",
+  "accent_type": 0,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "どうどう",
+  "pronunciation": "ドードー",
+  "accent_type": 1,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "らいめい",
+  "pronunciation": "ライメイ",
+  "accent_type": 0,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "ごうじょうもの",
+  "pronunciation": "ゴージョーモノ",
+  "accent_type": 0,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "にさんびき",
+  "pronunciation": "ニサンビキ",
+  "accent_type": 0,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "しろくじゃく",
+  "pronunciation": "シロクジャク",
+  "accent_type": 3,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "ぶどうしゅ",
+  "pronunciation": "ブドーシュ",
+  "accent_type": 2,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "しほうだい",
+  "pronunciation": "シホーダイ",
+  "accent_type": 2,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "あんけつどう",
+  "pronunciation": "アンケツドー",
+  "accent_type": 0,
+  "word_type": "PROPER_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "しょうねつじごく",
+  "pronunciation": "ショーネツジゴク",
+  "accent_type": 5,
+  "word_type": "PROPER_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "ごっかんじごく",
+  "pronunciation": "ゴッカンジゴク",
+  "accent_type": 5,
+  "word_type": "PROPER_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "ふこうもの",
+  "pronunciation": "フコーモノ",
+  "accent_type": 2,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "みれんみしゃく",
+  "pronunciation": "ミレンミシャク",
+  "accent_type": 0,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "そこぶかい",
+  "pronunciation": "ソコブカイ",
+  "accent_type": 4,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "いくひゃくり",
+  "pronunciation": "イクヒャクリ",
+  "accent_type": 3,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "どんなにでも",
+  "pronunciation": "ドンナニデモ",
+  "accent_type": 1,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "はてしなく",
+  "pronunciation": "ハテシナク",
+  "accent_type": 3,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "おみや",
+  "pronunciation": "オミヤ",
+  "accent_type": 1,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "おおどろぼう",
+  "pronunciation": "オードロボー",
+  "accent_type": 3,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "ちのいけ",
+  "pronunciation": "チノイケ",
+  "accent_type": 2,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "ひとたぐり",
+  "pronunciation": "ヒトタグリ",
+  "accent_type": 2,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "さかおとし",
+  "pronunciation": "サカオトシ",
+  "accent_type": 3,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "しんそうとう",
+  "pronunciation": "シンソートー",
+  "accent_type": 3,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "おみあし",
+  "pronunciation": "オミアシ",
+  "accent_type": 0,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "ぼたんいろ",
+  "pronunciation": "ボタンイロ",
+  "accent_type": 0,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "はりきりあみ",
+  "pronunciation": "ハリキリアミ",
+  "accent_type": 4,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "まずしげ",
+  "pronunciation": "マズシゲ",
+  "accent_type": 0,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "くだすった",
+  "pronunciation": "クダスッタ",
+  "accent_type": 3,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "かぶった",
+  "pronunciation": "カブッタ",
+  "accent_type": 0,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "よたび",
+  "pronunciation": "ヨタビ",
+  "accent_type": 1,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "こわかない",
+  "pronunciation": "コワカナイ",
+  "accent_type": 2,
+  "word_type": "COMMON_NOUN",
+  "priority": 9
+ },
+ {
+  "surface": "ななつめ",
+  "pronunciation": "ナナツメ",
+  "accent_type": 2
+ },
+ {
+  "surface": "やっつめ",
+  "pronunciation": "ヤッツメ",
+  "accent_type": 2
+ },
+ {
+  "surface": "ここのつめ",
+  "pronunciation": "ココノツメ",
+  "accent_type": 3
+ },
+ {
+  "surface": "じゅうにめ",
+  "pronunciation": "ジュウニメ",
+  "accent_type": 3
+ },
+ {
+  "surface": "あの子",
+  "pronunciation": "アノコ",
+  "accent_type": 0
+ },
+ {
+  "surface": "とき",
+  "pronunciation": "トキ",
+  "accent_type": 2
+ },
+ {
+  "surface": "お酒",
+  "pronunciation": "オサケ",
+  "accent_type": 0
+ },
+ {
+  "surface": "十五年",
+  "pronunciation": "ジュウゴネン",
+  "accent_type": 3
+ },
+ {
+  "surface": "三十五",
+  "pronunciation": "サンジュウゴ",
+  "accent_type": 1
+ },
+ {
+  "surface": "その日",
+  "pronunciation": "ソノヒ",
+  "accent_type": 0
+ },
+ {
+  "surface": "よっつめ",
+  "pronunciation": "ヨッツメ",
+  "accent_type": 3
+ },
+ {
+  "surface": "そうた",
+  "pronunciation": "ソウタ",
+  "accent_type": 1
+ },
+ {
+  "surface": "港町",
+  "pronunciation": "ミナトマチ",
+  "accent_type": 3
+ },
+ {
+  "surface": "わがまま",
+  "pronunciation": "ワガママ",
+  "accent_type": 3
+ },
+ {
+  "surface": "試衛館",
+  "pronunciation": "シエイカン",
+  "accent_type": 3
+ },
+ {
+  "surface": "壬生浪士組",
+  "pronunciation": "ミブロウシグミ",
+  "accent_type": 4
+ },
+ {
+  "surface": "吉法師",
+  "pronunciation": "キッポウシ",
+  "accent_type": 3
+ },
+ {
+  "surface": "おおうつけ",
+  "pronunciation": "オオウツケ",
+  "accent_type": 3
+ },
+ {
+  "surface": "九尺二間",
+  "pronunciation": "クシャクニケン",
+  "accent_type": 1
+ },
+ {
+  "surface": "宵越し",
+  "pronunciation": "ヨイゴシ",
+  "accent_type": 0
+ },
+ {
+  "surface": "井戸替え",
+  "pronunciation": "イドガエ",
+  "accent_type": 0
+ },
+ {
+  "surface": "店子",
+  "pronunciation": "タナコ",
+  "accent_type": 0
+ },
+ {
+  "surface": "二八そば",
+  "pronunciation": "ニハチソバ",
+  "accent_type": 3
+ },
+ {
+  "surface": "辻行灯",
+  "pronunciation": "ツジアンドン",
+  "accent_type": 3
+ },
+ {
+  "surface": "佐藤彦五郎",
+  "pronunciation": "サトウヒコゴロウ",
+  "accent_type": 5
+ },
+ {
+  "surface": "彦五郎",
+  "pronunciation": "ヒコゴロウ",
+  "accent_type": 3
+ },
+ {
+  "surface": "永倉新八",
+  "pronunciation": "ナガクラシンパチ",
+  "accent_type": 5
+ },
+ {
+  "surface": "清河八郎",
+  "pronunciation": "キヨカワハチロウ",
+  "accent_type": 5
+ },
+ {
+  "surface": "伝通院",
+  "pronunciation": "デンヅウイン",
+  "accent_type": 3
+ },
+ {
+  "surface": "松平容保",
+  "pronunciation": "マツダイラカタモリ",
+  "accent_type": 5
+ },
+ {
+  "surface": "芹沢鴨",
+  "pronunciation": "セリザワカモ",
+  "accent_type": 4
+ },
+ {
+  "surface": "芹沢",
+  "pronunciation": "セリザワ",
+  "accent_type": 0
+ },
+ {
+  "surface": "元治元年",
+  "pronunciation": "ゲンジガンネン",
+  "accent_type": 4
+ },
+ {
+  "surface": "鴨川",
+  "pronunciation": "カモガワ",
+  "accent_type": 0
+ },
+ {
+  "surface": "榎本武揚",
+  "pronunciation": "エノモトタケアキ",
+  "accent_type": 4
+ },
+ {
+  "surface": "日野",
+  "pronunciation": "ヒノ",
+  "accent_type": 1
+ },
+ {
+  "surface": "八つ時",
+  "pronunciation": "ヤツドキ",
+  "accent_type": 2
+ },
+ {
+  "surface": "似合う",
+  "pronunciation": "ニアウ",
+  "accent_type": 2
+ },
+ {
+  "surface": "織田信秀",
+  "pronunciation": "オダノブヒデ",
+  "accent_type": 3
+ },
+ {
+  "surface": "濃姫",
+  "pronunciation": "ノウヒメ",
+  "accent_type": 1
+ },
+ {
+  "surface": "熱田",
+  "pronunciation": "アツタ",
+  "accent_type": 1
+ },
+ {
+  "surface": "斎藤道三",
+  "pronunciation": "サイトウドウサン",
+  "accent_type": 5
+ },
+ {
+  "surface": "稲葉山城",
+  "pronunciation": "イナバヤマジョウ",
+  "accent_type": 5
+ },
+ {
+  "surface": "金華山",
+  "pronunciation": "キンカザン",
+  "accent_type": 3
+ },
+ {
+  "surface": "足利義昭",
+  "pronunciation": "アシカガヨシアキ",
+  "accent_type": 4
+ },
+ {
+  "surface": "千宗易",
+  "pronunciation": "センノソウエキ",
+  "accent_type": 5
+ },
+ {
+  "surface": "碧血碑",
+  "pronunciation": "ヘッケツヒ",
+  "accent_type": 3
+ }
+]
