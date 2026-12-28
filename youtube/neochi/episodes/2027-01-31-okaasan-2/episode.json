@@ -1,0 +1,111 @@
+{
+ "kind": "original",
+ "series": "お母さんの、きもち",
+ "total_min": 120,
+ "art_style": "Soft watercolor picture-book illustration, bright and warm pastel palette: soft sunlight, cream, peach, pale pink and light sky blue, gentle and heartwarming mood like a family photo album, rounded friendly faces, simple composition with one main moment. No text, no letters, no numbers, no logo, no watermark.",
+ "thumb_space": "Keep the upper-left area simple and free of people and details, a soft plain warm wash slightly deeper in tone (like a soft golden-brown or dusky rose glow), so light gold title text can be read on it.",
+ "thumb_size": 88,
+ "title": "反抗期のあの子が、花嫁になるまで",
+ "publish": "2027-01-31",
+ "publish_time": "20:00",
+ "publish_at": "2027-01-31T20:00:00+09:00",
+ "short_at": "2027-02-03 20:00",
+ "art_characters": "The same Japanese family in every image. Ayumi (the mother): kind round face, soft brown shoulder-length hair, gentle eyes. Yudai (the father): tall, short black hair, warm big smile, one year older than Ayumi. Toa (the daughter): bright eyes, a small mole under her left eye. In this story Ayumi ages from 48 to 63 and Yudai from 49 to 64 (a little gray hair later); Toa from 13 to 28 (long hair as a teen, then a gentle young woman). Sota: Toa's kind fiance, a tall young man with short hair and round glasses.",
+ "thumb_scene": "Ayumi (63) gently fixing the veil of Toa (28) in a white wedding dress in a bright sunny bridal room, both with teary happy smiles, soft light from a big window",
+ "art_scenes": [
+  "Spring morning at the front door, Toa (13) in a new junior high school uniform, Ayumi waving with a proud smile",
+  "Evening hallway, Toa (14) closing her bedroom door hard, Ayumi standing outside holding a plate, a hurt but patient face",
+  "Night, Ayumi alone at the dining table with a covered dinner plate, the clock showing late, soft lamp light",
+  "School concert hall, Toa (15) playing the flute on stage, Ayumi in the audience wiping tears",
+  "Late night, Ayumi quietly bringing a cup of tea to Toa studying hard at her desk for entrance exams",
+  "In front of a results board, Toa (15) jumping and hugging Ayumi, both crying with joy",
+  "Night bench outside a convenience store, Ayumi and Toa (16) eating ice cream after making up, laughing",
+  "Kitchen, Toa (17) teaching Ayumi how to use a smartphone, both laughing, Yudai peeking from behind",
+  "Train station platform, Toa (18) with a suitcase leaving for university in Tokyo, Ayumi holding back tears and waving, Yudai beside her",
+  "Ayumi sitting alone in Toa's empty bedroom at dusk, holding an old stuffed bear",
+  "Night, Ayumi on the phone in the kitchen, smiling softly, Yudai listening from the sofa",
+  "Rainy evening, Toa (22) in a job hunting suit coming home tired, Ayumi opening the door with open arms",
+  "Dining table, Ayumi serving Toa her favorite hamburger steak, Toa eating and crying and smiling",
+  "Morning, Toa (23) in a new office suit at the front door, Ayumi straightening her collar",
+  "Living room, Toa (27) introducing Sota, Yudai sitting very stiff and serious, Ayumi smiling warmly",
+  "Bridal shop, Toa trying on a white wedding dress, Ayumi in tears and clapping",
+  "The night before the wedding, Ayumi and Toa (28) sitting side by side on the bed looking at an old photo album",
+  "Wedding reception, Toa reading a letter to her parents, Ayumi and Yudai crying and holding hands"
+ ],
+ "thumb_catch": "お母さん、ありがとう、花嫁の手紙",
+ "thumb_avoid": [
+  [
+   795,
+   149,
+   920,
+   318
+  ],
+  [
+   934,
+   209,
+   1039,
+   338
+  ]
+ ],
+ "thumb_light": true,
+ "title_say": "反抗期のあの子が、花嫁になるまで",
+ "image_prompt": "Ayumi (63) gently fixing the veil of Toa (28) in a white wedding dress in a bright sunny bridal room, both with teary happy smiles, soft light from a big window",
+ "intro": "「お母さんなんか、大きらい」。その日から、娘は口をきいてくれなくなりました。お母さんにできたのは、ラップをかけた晩ごはんと、「レンジで二分」の小さなメモをのこすことだけ。ところがある朝、メモのうらに、たった三文字の返事が。反抗期、受験、東京への旅立ち、雨の夜の「ただいま」、そして花嫁の手紙。母と娘の、十五年のものがたりです。",
+ "hook": "お母さんなんか、大きらい。そう言われた夜から、台所のテーブルの上で、だれも知らない文通が、はじまりました。",
+ "question": "あなたには、いまでも思いだす、だれかが作ってくれたごはんが、ありますか？",
+ "ending_line": "レンジで二分。あなたを待っている灯りが、今夜も、どこかの台所に、ともっていますように。",
+ "yt_title": "【寝ながら聴く2時間】「お母さんなんか大きらい」から十五年。花嫁になった娘が、最後に読んだ手紙｜お母さんの、きもち｜睡眠導入・泣ける朗読｜寝落ち書房",
+ "short_title": "「お母さんなんか大きらい」の夜に、はじまったメモの文通 #泣ける話 #母と娘 #寝落ち書房",
+ "tags": [
+  "寝ながら聴く",
+  "睡眠導入",
+  "朗読",
+  "睡眠朗読",
+  "寝落ち",
+  "お母さん",
+  "母と娘",
+  "反抗期",
+  "花嫁の手紙",
+  "結婚式",
+  "家族の話",
+  "泣ける話",
+  "感動する話",
+  "睡眠用",
+  "波の音",
+  "寝落ち書房"
+ ],
+ "art_chapters": [
+  "^",
+  "階段をかけあがる音がして",
+  "お母さんは、お皿にラップを",
+  "ホールの客席は",
+  "毎晩、おそくまで、あなたの部屋",
+  "人のかたまりの中から",
+  "その前のベンチに",
+  "台所で、あなたは先生に",
+  "ホームには、つめたい風",
+  "夕方、お母さんは、二階に",
+  "日曜日の夜は電話",
+  "はげしい雨が",
+  "台所に、じゅう",
+  "つぎの年の四月",
+  "あなたのうしろに、背の高い",
+  "しゃっと、カーテン",
+  "ふたりで、あなたの部屋のベッド",
+  "披露宴のさいごです"
+ ],
+ "art_extra": [
+  [
+   13,
+   "あなたが、カレーを作って"
+  ],
+  [
+   11,
+   "さて、あなたが大学四年生"
+  ],
+  [
+   16,
+   "ひかえ室に"
+  ]
+ ]
+}
