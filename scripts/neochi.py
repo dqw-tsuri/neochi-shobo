@@ -607,7 +607,7 @@ def wrap_title(dr, title, font, width):
     return lines
 
 
-def thumbnail(art, out, title, author, avoid=None, strict=False, fixed=None):
+def thumbnail(art, out, title, author, avoid=None, strict=False, fixed=None, light=False):
     """サムネ。avoid＝文字をのせてはいけない四角（人の顔など。1280x720の座標 [x1,y1,x2,y2] のリスト）。
     strict＝キャッチ用。「、」で切った1つずつが1行に収まらないとき、言葉の途中で改行せずに止める（2026/12/5 ボス）。"""
     from PIL import Image, ImageDraw, ImageFont
@@ -615,8 +615,10 @@ def thumbnail(art, out, title, author, avoid=None, strict=False, fixed=None):
     shade = Image.new("L", (1280, 720))
     sd = ImageDraw.Draw(shade)
     for x in range(1280):
-        sd.line([x, 0, x, 720], fill=int(max(0, 170 - x * 0.28)))
-    img = Image.composite(Image.new("RGB", (1280, 720), (8, 12, 30)), img, shade)
+        sd.line([x, 0, x, 720], fill=int(max(0, (70 - x * 0.12) if light else (170 - x * 0.28))))
+    # light＝明るい回（2026/12/29 ボス「ほんわか明るい感じ」）: 紺の影をやめ、うすい茶色の影と茶色のふちにする
+    edge = (70, 38, 22) if light else (10, 14, 32)
+    img = Image.composite(Image.new("RGB", (1280, 720), (120, 70, 40) if light else (8, 12, 30)), img, shade)
     dr = ImageDraw.Draw(img)
     avoid = [tuple(b) for b in (avoid or [])]
     parts = re.split(r"(?<=、)", title)
@@ -654,9 +656,9 @@ def thumbnail(art, out, title, author, avoid=None, strict=False, fixed=None):
         sub = max(40, int(size * 0.55))
     y = 60
     for ln in lines[:3]:
-        dr.text((64, y), ln, font=f1, fill=(240, 205, 120), stroke_width=6, stroke_fill=(10, 14, 32))
+        dr.text((64, y), ln, font=f1, fill=(240, 205, 120), stroke_width=6, stroke_fill=edge)
         y += int(size * 1.18)
-    dr.text((70, sy), author, font=f2, fill=(245, 245, 245), stroke_width=4, stroke_fill=(10, 14, 32))
+    dr.text((70, sy), author, font=f2, fill=(245, 245, 245), stroke_width=4, stroke_fill=edge)
     img.save(out)
 
 
@@ -1055,9 +1057,9 @@ def step_build(d, release=True):
     if ep.get("thumb_catch"):  # 2026/11/30 ボス: 文字の形は今までのまま、大きい文字を作品名ではなくキャッチにする（下に作品名）
         sub = f"{author}「{title}」" if ep.get("kind") != "original" else f"「{title}」"
         if ep.get("series"):  # 2026/12/28: サムネの下の行はシリーズ名（全部の回で同じ長さ・同じ位置）
-            sub = f"寝落ち書房｜{ep['series']}" if len(ep["series"]) <= 9 else ep["series"]
+            sub = ep["series"]
         thumbnail(owner_file(d, "thumb") or art, f"{out}/thumbnail.png", ep["thumb_catch"], sub,
-                  avoid=ep.get("thumb_avoid"), strict=True, fixed=ep.get("thumb_size"))
+                  avoid=ep.get("thumb_avoid"), strict=True, fixed=ep.get("thumb_size"), light=ep.get("thumb_light", False))
         short_thumb(owner_file(d, "thumb") or art, f"{out}/short_thumb.png", ep["thumb_catch"], sub,
                     length=length, focus=ep.get("short_focus", 0.5))
     else:
