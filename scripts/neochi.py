@@ -696,53 +696,74 @@ def short_frame(art, out, title, author, tall=False, length="約60分"):
     bg.save(out)
 
 
-def short_thumb(art, out, catch, sub, length="約60分", focus=0.5):
+def short_thumb(art, out, catch, sub, length="約60分", focus=0.5, light=False, fixed=None):
     """ショートのサムネ（縦1080x1920）。2026/12/7 ボス「ショートのサムネの文字が枠に入りきっていない」:
     横長のサムネをショートに付けると、ショート欄で真ん中だけ切られて文字が切れる。同じ絵・同じキャッチの縦長にする。
-    focus＝絵の主役の横の位置（0〜1）。"""
+    focus＝絵の主役の横の位置（0〜1）。fixed＝文字の大きさを全部の回でそろえる（入らなければ止める）。
+    上の文字（キャッチ・シリーズ名）と、まん中の絵はかさならない（絵は文字の下から始まる）。"""
     from PIL import Image, ImageDraw, ImageFont, ImageFilter
+    dark = (120, 70, 40) if light else (8, 12, 30)
+    edge = (70, 38, 22) if light else (8, 12, 30)
     src = Image.open(art).convert("RGB")
-    bg = cover(src, 1080, 1920).filter(ImageFilter.GaussianBlur(28))
-    bg = Image.blend(bg, Image.new("RGB", bg.size, (8, 12, 30)), 0.5)
-    s = min(src.width, src.height)
-    x0 = min(max(int(focus * src.width) - s // 2, 0), src.width - s)
-    bg.paste(src.crop((x0, 0, x0 + s, s)).resize((1080, 1080), Image.LANCZOS), (0, 620))
-    sh_ = Image.new("L", bg.size, 0)
-    sd = ImageDraw.Draw(sh_)
-    for y in range(620, 760):
-        sd.line([0, y, 1080, y], fill=int(255 * (1 - (y - 620) / 140) * 0.9))
-    for y in range(1400, 1700):
-        sd.line([0, y, 1080, y], fill=int(255 * min(1, (y - 1400) / 220) * 0.85))
-    bg = Image.composite(Image.new("RGB", bg.size, (8, 12, 30)), bg, sh_)
+    # 上と下は無地（ぼかした絵だと、文字のうしろに人の形がにじむ）
+    bg = Image.new("RGB", (1080, 1920), (226, 196, 160) if light else (12, 18, 40))
     dr = ImageDraw.Draw(bg)
     lines = [x for x in re.split(r"(?<=、)", catch) if x]
-    size = 96
+    size = fixed or 96
     while True:
         f1 = ImageFont.truetype(FONT_SERIF, size, index=0)
-        if max(dr.textlength(c, font=f1) for c in lines) <= 980 or size <= 56:
+        if max(dr.textlength(c, font=f1) for c in lines) <= 980:
             break
+        if fixed or size <= 56:
+            raise ValueError(f"ショートのサムネのキャッチが横に入らない: {catch}")
         size -= 4
-    y = 250
-    for c in lines[:3]:
-        w = dr.textlength(c, font=f1)
-        dr.text(((1080 - w) / 2, y), c, font=f1, fill=(240, 205, 120), stroke_width=6, stroke_fill=(8, 12, 30))
-        y += int(size * 1.2)
+    if len(lines) > 3:
+        raise ValueError(f"ショートのサムネのキャッチが3行をこえる: {catch}")
     fs = 50
-    while True:
-        f2 = ImageFont.truetype(FONT_SERIF, fs, index=0)
-        if dr.textlength(sub, font=f2) <= 980 or fs <= 32:
-            break
-        fs -= 2
+    f2 = ImageFont.truetype(FONT_SERIF, fs, index=0)
+    if dr.textlength(sub, font=f2) > 980:
+        raise ValueError(f"ショートのサムネのシリーズ名が横に入らない: {sub}")
+    y = 200
+    text_y = []
+    for c in lines:
+        text_y.append(y)
+        y += int(size * 1.2)
+    sub_y = y + 14
+    pic_top = 200 + int(size * 1.2) * 3 + 14 + fs + 40   # 絵の位置は全部の回で同じ（キャッチが2行でも3行でも）
+    if sub_y + fs + 20 > pic_top:
+        raise ValueError("ショートのサムネの文字が絵にかかる")
+    s_ = min(src.width, src.height)
+    x0 = min(max(int(focus * src.width) - s_ // 2, 0), src.width - s_)
+    bg.paste(src.crop((x0, 0, x0 + s_, s_)).resize((1080, 1080), Image.LANCZOS), (0, pic_top))
+    sh_ = Image.new("L", bg.size, 0)
+    sd = ImageDraw.Draw(sh_)
+    for yy in range(pic_top + 1080 - 260, 1920):
+        sd.line([0, yy, 1080, yy], fill=int(255 * min(1, (yy - (pic_top + 820)) / 220) * (0.6 if light else 0.85)))
+    bg = Image.composite(Image.new("RGB", bg.size, dark), bg, sh_)
+    dr = ImageDraw.Draw(bg)
+    for c, ty in zip(lines, text_y):
+        w = dr.textlength(c, font=f1)
+        dr.text(((1080 - w) / 2, ty), c, font=f1, fill=(240, 205, 120), stroke_width=6, stroke_fill=edge)
     w = dr.textlength(sub, font=f2)
-    dr.text(((1080 - w) / 2, y + 14), sub, font=f2, fill=(245, 245, 245), stroke_width=4, stroke_fill=(8, 12, 30))
+    dr.text(((1080 - w) / 2, sub_y), sub, font=f2, fill=(245, 245, 245), stroke_width=4, stroke_fill=edge)
     f3 = ImageFont.truetype(FONT_SANS, 46, index=0)
+    by = min(pic_top + 1080 - 150, 1920 - 190)
     for i, t in enumerate([f"続きは本編（{length}）で", "寝落ち書房"]):
         w = dr.textlength(t, font=f3)
-        dr.text(((1080 - w) / 2, 1500 + i * 78), t, font=f3, fill=(235, 235, 235), stroke_width=3, stroke_fill=(8, 12, 30))
+        dr.text(((1080 - w) / 2, by + i * 78), t, font=f3, fill=(245, 245, 245), stroke_width=3, stroke_fill=edge)
     bg.save(out)
 
 
-# ---------------------------------------------------------------- 動画
+def short_focus(ep):
+    """ショートの絵の主役の位置。thumb_avoid（顔の四角）のまん中から決める。"""
+    if ep.get("short_focus") is not None:
+        return ep["short_focus"]
+    b = ep.get("thumb_avoid") or []
+    if not b:
+        return 0.5
+    return sum((x[0] + x[2]) / 2 for x in b) / len(b) / 1280
+
+
 def make_wave(path, sec, seed=1):
     e = "0.25+0.75*pow(0.5+0.5*sin(2*PI*t/9.0)*0.7+0.5*sin(2*PI*t/13.7)*0.3\\,2)"
     sh("ffmpeg", "-loglevel", "error", "-y",
@@ -971,6 +992,11 @@ def slideshow(imgs, audio, out, w, h, fade=2.0):
 
 def step_build(d, release=True):
     ep = json.load(open(f"{d}/episode.json"))
+    if ep.get("publish", "") >= "2027-01-05":   # 2026/12/29 ボス「絶対忘れないプログラム」: 決まりを全部機械で確かめてから作る
+        import preflight
+        ng, _ = preflight.check(d)
+        if ng:
+            raise SystemExit("決まりを守れていないので作らない:\n" + "\n".join(ng))
     open(f"{d}/art_prompt.md", "w").write(art_prompts_md(ep, d))
     if os.path.exists(ART_OWNER) and not owner_arts(d):
         log("  オーナーの絵を待っている（art_prompt.md を見て作ってもらう）")
@@ -1061,7 +1087,7 @@ def step_build(d, release=True):
         thumbnail(owner_file(d, "thumb") or art, f"{out}/thumbnail.png", ep["thumb_catch"], sub,
                   avoid=ep.get("thumb_avoid"), strict=True, fixed=ep.get("thumb_size"), light=ep.get("thumb_light", False))
         short_thumb(owner_file(d, "thumb") or art, f"{out}/short_thumb.png", ep["thumb_catch"], sub,
-                    length=length, focus=ep.get("short_focus", 0.5))
+                    length=length, focus=short_focus(ep), light=ep.get("thumb_light", False), fixed=ep.get("thumb_size"))
     else:
         thumbnail(owner_file(d, "thumb") or art, f"{out}/thumbnail.png", title, author)
         short_thumb(owner_file(d, "thumb") or art, f"{out}/short_thumb.png", title, author,
