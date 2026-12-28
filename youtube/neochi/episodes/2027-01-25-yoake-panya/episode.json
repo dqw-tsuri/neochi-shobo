@@ -1,0 +1,110 @@
+{
+ "kind": "original",
+ "series": "真夜中にはたらく人たち",
+ "title": "夜明け前のパン屋と、シャッターの手紙",
+ "publish": "2027-01-25",
+ "publish_time": "20:00",
+ "publish_at": "2027-01-25T20:00:00+09:00",
+ "short_at": "2027-01-28 20:00",
+ "total_min": 120,
+ "art_characters": "Ren: a young Japanese baker of about thirty-two, slim, earnest face, white baker's cap, white baker's jacket and apron, a little flour on his cheek. Mr. Tokuda: a thin Japanese old man of about eighty-five, white hair, gentle face, gray wool coat and flat cap (in hospital, light pajamas and a gray cardigan; later in a wheelchair). Haruka: a Japanese nurse of about twenty-eight, dark hair in a short ponytail, after work in a light gray coat. Yoko: a Japanese woman taxi driver of about fifty-six, short neat dark hair, white shirt and dark navy vest. Michiko: a senior nurse of about fifty-five, short dark hair with gray, reading glasses on her head. Mrs. Hara: a cheerful elderly woman of about eighty in an apron and cardigan. The bakery: a tiny corner bakery with a cream and brown striped awning and a warm glass display case. The taxi: an old-fashioned dark green Japanese taxi.",
+ "thumb_scene": "Before dawn, inside the tiny bakery, Ren holding a tray of perfectly round golden sweet buns fresh from the oven, warm steam rising, his face glowing in the oven light, the dark blue street outside the window",
+ "art_scenes": [
+  "Three in the morning, Ren alone kneading dough in the tiny bakery kitchen under one bright lamp, the street outside still dark",
+  "Before dawn, Ren pulling up the bakery shutter and finding a small envelope tucked into it under a streetlight",
+  "Ren at the counter opening the envelope, a hand-drawn card with pictures of a round bun and baking steps",
+  "A warm memory scene, a little boy holding his grandmother's hand in front of an old tiny bakery, a smiling young baker couple at the door",
+  "Ren taking a test batch of buns from the oven, tasting one and frowning",
+  "The next dawn, Ren hiding behind the bakery window watching the street, blue morning light",
+  "Haruka in her gray coat quietly tucking an envelope into the shutter, Ren stepping out, both surprised",
+  "Inside the bakery, Haruka and Ren talking at the counter with cups of coffee, the hand-drawn cards spread out",
+  "Late at night, Ren trying again, flour everywhere, trays of slightly failed buns around him",
+  "Dawn, Yoko's dark green taxi stopped in front of the bakery, Yoko buying bread and chatting with Ren",
+  "In a bright hospital lobby, Ren handing Mr. Tokuda a paper bag, Mr. Tokuda tasting a bun and kindly explaining with his hands",
+  "Night, Ren alone in the kitchen looking at an old photo of the tiny old bakery taped to the wall, taking a deep breath",
+  "Before dawn, a tray of perfectly round golden buns coming out of the oven in a cloud of steam, Ren's face lit with joy",
+  "Morning, a small line of happy customers in front of the bakery, Mrs. Hara among them",
+  "Early morning, Mr. Tokuda in a wheelchair arriving at the bakery, Haruka pushing him and Yoko walking beside",
+  "Mr. Tokuda biting into the round bun with tears and a smile, Ren watching nervously, Haruka and Yoko smiling",
+  "Sunrise, Ren, Mr. Tokuda, Haruka, Yoko, Michiko and Mrs. Hara sharing buns and coffee at a small table outside the bakery",
+  "Dawn, a wide quiet view of the city, the bakery's warm light on the corner, a green taxi passing, the hospital windows in the distance"
+ ],
+ "thumb_catch": "毎朝とどく、ふしぎな手紙",
+ "thumb_avoid": [
+  [
+   740,
+   140,
+   980,
+   420
+  ]
+ ],
+ "thumb_size": 88,
+ "title_say": "夜明け前のパン屋と、シャッターの手紙",
+ "image_prompt": "Before dawn, inside the tiny bakery, Ren holding a tray of perfectly round golden sweet buns fresh from the oven, warm steam rising, his face glowing in the oven light, the dark blue street outside the window",
+ "intro": "夜中の二時に灯りをつける、小さなパン屋のれんさん。お客さんはへるばかりで、引き出しには、もう閉店のお知らせがしまってあります。そんな冬の朝、シャッターのすきまに、名前のない手紙がはさまっていました。書いてあったのは、まんまるのパンの焼き方と、「二時の灯り、いつも見ています」のひとこと。眠れない夜を起きている人たちが、一こだけのパンでつながっていく、三つの夜のさいごのおはなしです。",
+ "hook": "店をしめようと決めた冬の朝。シャッターのすきまに、名前のない手紙が、はさまっていました。",
+ "question": "あなたには、もう一度食べたい、わすれられない味が、ありますか？",
+ "ending_line": "二時の灯りが、今夜も、町のどこかで、あなたの朝を、あたためています。",
+ "yt_title": "【寝ながら聴く2時間】閉店を決めた朝、シャッターに名前のない手紙。夜明け前のパン屋に毎朝とどく、ふしぎな焼き方｜真夜中にはたらく人たち｜睡眠導入・朗読｜寝落ち書房",
+ "short_title": "閉店を決めた朝、シャッターに名前のない手紙がはさまっていた #泣ける話 #パン屋 #寝落ち書房",
+ "tags": [
+  "寝ながら聴く",
+  "睡眠導入",
+  "朗読",
+  "睡眠朗読",
+  "寝落ち",
+  "真夜中にはたらく人たち",
+  "パン屋",
+  "手紙",
+  "おばあちゃん",
+  "家族の話",
+  "泣ける話",
+  "感動する話",
+  "心があたたまる話",
+  "睡眠用",
+  "波の音",
+  "寝落ち書房"
+ ],
+ "art_chapters": [
+  "^",
+  "空のはしが",
+  "店の中にもどると、れんさんは",
+  "その日、お客さんがとぎれた",
+  "れんさんは、カードのとおりに",
+  "次の朝から、れんさんは",
+  "そして、五日めの朝",
+  "店の中には、焼きたての",
+  "その晩から、れんさんはまた",
+  "そのとき、店のドアが",
+  "次の日のお昼すぎ",
+  "その夜、れんさんの手もとには",
+  "東の空がすこし",
+  "その朝のいちばんさいしょ",
+  "それから三日あと",
+  "徳田さんは、すぐには、食べませんでした",
+  "店の前に小さなテーブル",
+  "それから、しばらくたった"
+ ],
+ "art_extra": [
+  [
+   1,
+   "次の日の夜中の二時"
+  ],
+  [
+   3,
+   "二枚めの封筒は"
+  ],
+  [
+   5,
+   "一日めの朝"
+  ],
+  [
+   9,
+   "時計の針が二時をさしました"
+  ],
+  [
+   1,
+   "その晩、おとうさんは、店の二階"
+  ]
+ ]
+}

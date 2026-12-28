@@ -1108,5 +1108,25 @@
   "surface": "じゅっぷん",
   "pronunciation": "ジュップン",
   "accent_type": 1
+ },
+ {
+  "surface": "ひなたベーカリー",
+  "pronunciation": "ヒナタベエカリイ",
+  "accent_type": 4
+ },
+ {
+  "surface": "れんさん",
+  "pronunciation": "レンサン",
+  "accent_type": 1
+ },
+ {
+  "surface": "れんちゃん",
+  "pronunciation": "レンチャン",
+  "accent_type": 1
+ },
+ {
+  "surface": "れんくん",
+  "pronunciation": "レンクン",
+  "accent_type": 1
  }
 ]
