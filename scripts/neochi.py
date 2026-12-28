@@ -435,7 +435,10 @@ def vowel_spans(q):
         for m in p["moras"]:
             t += fr(m.get("consonant_length") or 0)
             v = fr(m.get("vowel_length") or 0)
-            if m.get("vowel") not in ("A", "I", "U", "E", "O", "cl", "pau") and v / FR > 0.06:
+            # 「ち・つ・じ・ず・し・す」の い・う は、息の音がのびて自然にザラザラになる（「父と」「ひとつ」など）。雑音ではないので見ない
+            # （2026/12/29 できた音を取り出して測った: 1/5の回で残っていた20行は、どれも ち・つ・ず の所だった）
+            breathy = m.get("vowel") in ("i", "u") and (m.get("consonant") or "") in ("ch", "ts", "j", "z", "sh", "s")
+            if m.get("vowel") not in ("A", "I", "U", "E", "O", "cl", "pau") and v / FR > 0.06 and not breathy:
                 out.append(((t + v * 0.25) / FR, (t + v * 0.7) / FR))
             t += v
         pm = p.get("pause_mora")
