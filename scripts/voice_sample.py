@@ -16,12 +16,12 @@ LINES = [
     ("余", "歩美は、思わず笑ってしまいました。"),
 ]
 # 型: (声のスタイル, 速さ, 高さ, 抑揚, 後ろの間)。抑揚を上げるのはセリフ（怒・子・嬉）だけ
-TONE = {
+TONE = {  # 2026/12/29 ボス「雑音が多すぎ。前の方がいい」→ Gと同じ作り方に戻す。怒りの声・高さの上げ・行の頭と終わりの加工はやめる
     "地": ("ノーマル", 0.90, -0.02, 0.90, 0.7),
     "余": ("ノーマル", 0.80, -0.04, 0.90, 1.6),
     "嬉": ("ノーマル", 0.86, 0.02, 1.35, 1.0),
-    "怒": ("怒り", 0.95, 0.00, 1.20, 0.8),
-    "子": ("ノーマル", 0.95, 0.06, 1.40, 0.8),
+    "怒": ("ノーマル", 0.94, 0.00, 1.25, 0.7),   # 怒りの声（ザラつく）は使わない。少し速く・抑揚で強さを出す
+    "子": ("ノーマル", 0.93, 0.02, 1.35, 0.8),   # 高さは上げない（雑音の元）。のばしは台本の「ー」で
 }
 
 def styles():
@@ -68,10 +68,10 @@ def synth(text, sid, sp, pi, it, log):
         peak = max(abs(x) for x in a)
         if len(N.NOISY) == before and peak < 31000:
             log.append(f"{text}: 雑音なし" + (f"（{t}回弱めて作り直した）" if t else ""))
-            return fade(pcm)
+            return pcm
         it, pi = it - 0.08, pi - 0.015   # 雑音・割れが出たら、抑揚と高さを少し下げて作り直す
     log.append(f"{text}: 雑音が残った（要確認）")
-    return fade(pcm)
+    return pcm
 
 N.vv_wait()
 N.apply_dict()
@@ -84,6 +84,6 @@ for kind, text in LINES:
     style, sp, pi, it, gap = TONE[kind]
     pcm += synth(text, st[style], sp, pi, it, log) + N.silence(gap)
 N.write_wav("/tmp/s.wav", pcm)
-subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "/tmp/s.wav", "-b:a", "160k", "samples/H_セリフの型と雑音よけ.mp3"], check=True)
+subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "/tmp/s.wav", "-b:a", "160k", "samples/I_前の作り方＋セリフの型.mp3"], check=True)
 open("samples/yomi.txt", "w").write("".join(f"〔{k}〕{t}\n  {N.kana(t.strip('「」'))}\n" for k, t in LINES) + "\n" + "\n".join(log) + "\n")
 print(open("samples/yomi.txt").read())
