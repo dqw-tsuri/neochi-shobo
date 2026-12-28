@@ -1168,5 +1168,30 @@
   "surface": "はっくしょん",
   "pronunciation": "ハックション",
   "accent_type": 3
+ },
+ {
+  "surface": "二分",
+  "pronunciation": "ニフン",
+  "accent_type": 1
+ },
+ {
+  "surface": "たべたこ",
+  "pronunciation": "タベタコ",
+  "accent_type": 2
+ },
+ {
+  "surface": "時刻表",
+  "pronunciation": "ジコクヒョウ",
+  "accent_type": 0
+ },
+ {
+  "surface": "じゅっそく",
+  "pronunciation": "ジュッソク",
+  "accent_type": 0
+ },
+ {
+  "surface": "桜色",
+  "pronunciation": "サクライロ",
+  "accent_type": 0
  }
 ]
