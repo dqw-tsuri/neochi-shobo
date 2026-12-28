@@ -295,10 +295,41 @@ def fix_toki(q):
     return q
 
 
+# ひらがなの言葉のアクセントの直し（辞書だと別の言葉まで変わるので、かたまりのカナで直す）。値は山の位置（かたまりのモーラ数＝平ら）
+ACCENT_FIX = {
+    "キイテ": 3, "キイテエ": 4,   # 聞いて（平ら）。キ'イテ だと「効いて」に聞こえる 2026/12/29
+    "ハイハイ": 1,                # はいはい（ハ'イハイ）2026/12/29
+}
+
+
+def fix_accents(q):
+    """ACCENT_FIX のかたまりの山を直す。直したら True。"""
+    ch = False
+    for p in q.get("accent_phrases") or []:
+        k = "".join(m["text"] for m in p["moras"])
+        if k in ACCENT_FIX and p["accent"] != ACCENT_FIX[k]:
+            p["accent"] = ACCENT_FIX[k]; ch = True
+    return ch
+
+
 def query(text):
     role, text = split_role(text)
     q = json.loads(http(f"{VV}/audio_query?speaker={speaker_id(role)}&text={urllib.parse.quote(text)}", data=b""))
-    return naani(fix_toki(fix_phrases(q)))
+    q = fix_toki(fix_phrases(q))
+    if fix_accents(q):
+        recalc_pitch(q, role)
+    return naani(q)
+
+
+def recalc_pitch(q, role="narrator"):
+    """アクセントの位置を直したら、高さを VOICEVOX に計算し直してもらう。"""
+    try:
+        ph = json.loads(http(f"{VV}/mora_pitch?speaker={speaker_id(role)}",
+                             json.dumps(q["accent_phrases"]).encode(), {"Content-Type": "application/json"}))
+        q["accent_phrases"] = ph
+    except Exception as e:
+        log("  高さの計算し直しに失敗（そのまま使う）:", e)
+    return q
 
 
 def kana_of(q):
