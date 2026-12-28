@@ -722,7 +722,7 @@
  {
   "surface": "くすくす",
   "pronunciation": "クスクス",
-  "accent_type": 1
+  "accent_type": 2
  },
  {
   "surface": "煮魚",
@@ -1298,5 +1298,35 @@
   "surface": "浅井長政",
   "pronunciation": "アザイナガマサ",
   "accent_type": 4
+ },
+ {
+  "surface": "おっかあの",
+  "pronunciation": "オッカアノ",
+  "accent_type": 3
+ },
+ {
+  "surface": "元亀",
+  "pronunciation": "ゲンキ",
+  "accent_type": 1
+ },
+ {
+  "surface": "浅井",
+  "pronunciation": "アザイ",
+  "accent_type": 0
+ },
+ {
+  "surface": "宗治",
+  "pronunciation": "ムネハル",
+  "accent_type": 2
+ },
+ {
+  "surface": "秀次",
+  "pronunciation": "ヒデツグ",
+  "accent_type": 2
+ },
+ {
+  "surface": "一足のぞうり",
+  "pronunciation": "イッソクノゾウリ",
+  "accent_type": 6
  }
 ]
