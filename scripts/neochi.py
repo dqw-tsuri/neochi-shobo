@@ -67,8 +67,8 @@ VOICE = {"speedScale": 0.90, "pitchScale": -0.03, "intonationScale": 0.90, "volu
          "pauseLengthScale": 1.00, "prePhonemeLength": 0.10, "postPhonemeLength": 0.80}
 SR = 24000
 TOTAL_SEC = 60 * 60       # 本編は約60分（朗読のあとは波の音）
-MIN_WAVE_SEC = 5 * 60     # 朗読が長くても、波の音は最低5分
-MAX_WAVE_SEC = 10 * 60    # 2026/12/18 ボス: 朗読のあとの波の音は長くても10分
+MIN_WAVE_SEC = 5 * 60     # 2026/12/28 ボス「最後の五分は海の映像と波の音。これ絶対」
+MAX_WAVE_SEC = 5 * 60
 MAX_LINE = 150   # 2026/12/19 ボス「文が変な切り方」→ 文の途中では切らない（150字を超える文だけ読点で分ける）
 SENT_GAP = 0.5   # 2026/12/19 ボス「文と文の間を0.5秒くらい長く。ぶつ切りの連続に聞こえる」
 FONT_SERIF = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc"
@@ -755,7 +755,7 @@ def still_video(img, audio, out, w, h):
         dur = wv.getnframes() / wv.getframerate()
     sh("ffmpeg", "-loglevel", "error", "-y", "-loop", "1", "-framerate", "1", "-t", f"{dur:.2f}", "-i", img, "-i", audio,
        "-vf", f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},format=yuv420p",
-       "-r", "2", "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-crf", "26",
+       "-r", "2", "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-crf", "26", "-video_track_timescale", "90000",
        "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-t", f"{dur:.2f}", "-movflags", "+faststart", out)
 
 
@@ -783,6 +783,9 @@ def read_script(d):
         raise SystemExit(f"60字を超える行がある: {bad[:3]}")
     if any("〓" in l for l in lines):
         raise SystemExit("外字の目印（〓）が残っている")
+    hedge = [l for l in lines if re.search(r"(と|とも)(言われ|いわれ|伝えられ|つたえられ)|諸説", l)]
+    if hedge:   # 2026/12/28 ボス「〇〇と言われていた・伝えられています、が邪魔。説明に書け」
+        raise SystemExit(f"朗読に「〜と言われて／伝えられて」が残っている（説明文に回す）: {hedge[:3]}")
     out = []
     for l in lines:
         if l.strip():
@@ -823,7 +826,7 @@ def art_prompt(scene, kind="wide"):
 
 def image_count(minutes):
     """オーナーの決めた枚数（サムネ込み）: 30分以内3枚・60分以内4枚・90分以内5枚・それより長いと6枚。"""
-    return 3 if minutes <= 30 else 4 if minutes <= 60 else 5 if minutes <= 90 else 10  # 2時間もの＝サムネ1＋9コマ（1回貼るだけで2枚出る・2026/12/5 ボス確定）
+    return 3 if minutes <= 30 else 4 if minutes <= 60 else 5 if minutes <= 90 else 19  # 2026/12/28 ボス: 2時間＝サムネ1＋18（3枚で一気に）。それまで → 2時間もの＝サムネ1＋9コマ（1回貼るだけで2枚出る・2026/12/5 ボス確定）
 
 
 def narration_minutes(d):
@@ -837,6 +840,8 @@ def art_batch_prompt(ep, scenes):
     """1回貼るだけで2枚出るプロンプト（2026/12/5 ボスが試して確定: Geminiは「サムネ1枚＋9コマ1枚」の2枚なら1回で出してくれる）。
     画像1＝大きなサムネ（16:9の1枚）、画像2＝本編9場面（3x3）。届いたら scripts/split_grid.py で thumb.jpg＋art1〜9.jpg。"""
     thumb = ep.get("thumb_scene") or scenes[0]
+    if len(scenes) > 9:
+        return art_batch_prompt3(ep, scenes)
     scenes = list(scenes)[:9]
     lines = ["Please create TWO separate images in this one reply, one after the other. "
              "Both are for the same bedtime audiobook, in exactly the same art style, colors and characters.",
@@ -850,6 +855,30 @@ def art_batch_prompt(ep, scenes):
     for i, sc in enumerate(scenes, 1):
         lines.append(f"Panel {i}: {sc}.")
     lines += ["", "No text, letters, numbers, logos or watermarks anywhere. Make both images: first IMAGE 1, then IMAGE 2."]
+    return "\n".join(lines)
+
+
+def art_batch_prompt3(ep, scenes):
+    """2時間もの（2026/12/28 ボス）: サムネ1＋18場面を3枚で一気に。画像1＝サムネ、画像2＝場面1〜9、画像3＝場面10〜18（どちらも3x3）。
+    届いたら scripts/split_grid.py で thumb.jpg＋art1〜18.jpg。"""
+    thumb = ep.get("thumb_scene") or scenes[0]
+    scenes = list(scenes)[:18]
+    grid = ("one large LANDSCAPE image, the whole image is wide 16:9 like a TV screen, NOT tall, NOT portrait. "
+            "It is laid out as a 3x3 grid of 9 panels, 3 columns x 3 rows, separated by thin plain white gaps, read left to right, top to bottom. "
+            "IMPORTANT: every single panel is a HORIZONTAL widescreen frame, 16:9, clearly wider than it is tall, like a still from a movie. "
+            "Never draw vertical or portrait panels. Wide calm compositions with lots of space and scenery around the people:")
+    lines = ["Please create THREE separate images in this one reply, one after the other. "
+             "All three are for the same bedtime audiobook, in exactly the same art style, colors and characters.",
+             f"Style for all images: {STYLE}", "",
+             f"IMAGE 1 (thumbnail, one single large wide 16:9 picture, high detail, NOT a grid): {thumb}. "
+             "One main subject, large and clear, on the right half. Keep the upper-left area dark and empty for title text.", "",
+             f"IMAGE 2 ({grid}"]
+    for i, sc in enumerate(scenes[:9], 1):
+        lines.append(f"Panel {i}: {sc}.")
+    lines += ["", f"IMAGE 3 ({grid}"]
+    for i, sc in enumerate(scenes[9:], 1):
+        lines.append(f"Panel {i}: {sc}.")
+    lines += ["", "No text, letters, numbers, logos or watermarks anywhere. Make all three images in order: IMAGE 1, IMAGE 2, IMAGE 3."]
     return "\n".join(lines)
 
 
@@ -877,7 +906,7 @@ def art_prompts_md(ep, d=None):
     out = [f"# {ep.get('title', '')} の絵（Geminiアプリにコピーして使う）", "",
            "## まとめて1回（これを1回貼るだけ。全部の絵が続けて出る）", "",
            "```", art_batch_prompt(ep, scenes), "```", "",
-           "これを1回貼るだけ。大きなサムネ1枚と9コマの絵1枚の2枚が出る（合計10枚分）。2枚ともそのままチャットに貼ればOK（Claudeが切り分ける）。", "",
+           ("これを1回貼るだけ。大きなサムネ1枚と9コマの絵2枚の3枚が出る（合計19枚分）。" if len(scenes) > 9 else "これを1回貼るだけ。大きなサムネ1枚と9コマの絵1枚の2枚が出る（合計10枚分）。") + "そのままチャットに貼ればOK（Claudeが切り分ける）。", "",
            "---", "以下は1枚ずつ作り直したいとき用。", "",
            f"全部で{n}枚（サムネ1枚＋本編の場面{n - 1}枚）。番号はいらない。チャットに送れば、Claude が絵を見てどれをサムネにするか・本編の順番を決める。", "",
            "## サムネ用", "", "```", art_prompt(ep.get("thumb_scene") or scenes[0], "thumb"), "```", ""]
@@ -896,6 +925,20 @@ def owner_file(d, stem):
     return next((f"{d}/{stem}.{e}" for e in ("png", "jpg", "jpeg") if os.path.exists(f"{d}/{stem}.{e}")), None)
 
 
+def sea_video(img, audio, out, w, h):
+    """最後の5分の海（2026/12/28 ボス「海の映像と波の音で終わる」）: 海の絵をゆっくり動かして映像にする。"""
+    with wave.open(audio) as wv:
+        dur = wv.getnframes() / wv.getframerate()
+    W, H = int(w * 1.1) // 2 * 2, int(h * 1.1) // 2 * 2
+    dx, dy = (W - w) // 2, (H - h) // 2
+    sh("ffmpeg", "-loglevel", "error", "-y", "-loop", "1", "-framerate", "24", "-t", f"{dur:.2f}", "-i", img, "-i", audio,
+       "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+              f"crop={w}:{h}:x='{dx}+{dx - 6}*sin(2*PI*t/90)':y='{dy}+{dy - 4}*sin(2*PI*t/70)',"
+              f"fade=t=in:st=0:d=3,fade=t=out:st={max(0, dur - 4):.2f}:d=4,format=yuv420p",
+       "-r", "24", "-c:v", "libx264", "-preset", "veryfast", "-crf", "26", "-video_track_timescale", "90000",
+       "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-t", f"{dur:.2f}", "-movflags", "+faststart", out)
+
+
 def slideshow(imgs, audio, out, w, h, fade=2.0):
     """何枚かの絵を、ゆっくり暗転でつなぐ（寝る前なのでカットは静かに）。"""
     with wave.open(audio) as wv:
@@ -912,7 +955,7 @@ def slideshow(imgs, audio, out, w, h, fade=2.0):
         sh("ffmpeg", "-loglevel", "error", "-y", "-loop", "1", "-framerate", "2", "-t", f"{seg:.2f}", "-i", im,
            "-vf", f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},"
                   f"fade=t=in:st=0:d={fade},fade=t=out:st={max(0, seg - fade):.2f}:d={fade},format=yuv420p",
-           "-r", "2", "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-crf", "26", "-an", part)
+           "-r", "2", "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-crf", "26", "-video_track_timescale", "90000", "-an", part)
         parts.append(part)
     concat(parts, out + ".v.mp4")
     sh("ffmpeg", "-loglevel", "error", "-y", "-i", out + ".v.mp4", "-i", audio, "-map", "0:v", "-map", "1:a",
@@ -1044,7 +1087,7 @@ def step_build(d, release=True):
         slideshow(plan, f"{out}/narration.wav", f"{out}/part1.mp4", 1920, 1080)
     else:
         still_video(art, f"{out}/narration.wav", f"{out}/part1.mp4", 1920, 1080)
-    still_video(sea, f"{out}/wave.wav", f"{out}/part2.mp4", 1920, 1080)
+    sea_video(sea, f"{out}/wave.wav", f"{out}/part2.mp4", 1920, 1080)
     concat([f"{out}/part1.mp4", f"{out}/part2.mp4"], f"{out}/main.mp4")
 
     # ショート = 本文のはじめ約45秒
@@ -1095,7 +1138,7 @@ def step_build(d, release=True):
     publish_at = ep.get("publish_at", "")
     pdate = publish_at[:10] if publish_at else publish
     ptime = ep.get("publish_time", "20:00")            # 本編の公開時刻（2026/11/23 回ごとに変えられるようにした）
-    short_at = ep.get("short_at", "本編の翌日 12:00")   # 例 "2026-11-26 20:00"
+    short_at = ep.get("short_at", "本編の3日後 20:00")   # 例 "2026-11-26 20:00"
     upload = ["# アップロード用（コピペ）", "",
               f"## 本編（{pdate} {ptime} に公開予約）", "",
               "### タイトル", "", yt_title, "", "### 説明", "", "```", desc, "```", "", "### タグ", "", ", ".join(tags), "",
