@@ -41,7 +41,7 @@ def make(name, sid, tone, sad=None):
 
 N.vv_wait()
 st = styles()
-open("samples/styles.txt", "w").write("暁記ミタマのスタイル: " + ", ".join(st) + "\n")
+open("samples/styles.txt", "w").write("暁記ミタマのスタイル: " + ", ".join(st) + "\n" + "".join(N.kana(t.strip("「」")) + "\n" for _, t in LINES))
 os.makedirs("samples", exist_ok=True)
 make("A_今のささやき", st["ささやき"], False)
 make("B_ノーマル", st["ノーマル"], False)
