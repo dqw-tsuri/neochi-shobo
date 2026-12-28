@@ -1,0 +1,114 @@
+{
+ "kind": "original",
+ "series": "寝ながら聴ける偉人の生涯",
+ "title": "葛飾北斎、九十歳まで描きつづけた人",
+ "publish": "2027-01-15",
+ "publish_time": "20:00",
+ "publish_at": "2027-01-15T20:00:00+09:00",
+ "short_at": "2027-01-18 20:00",
+ "total_min": 120,
+ "art_characters": "Hokusai: a thin old Edo-period Japanese painter in his sixties to late eighties, mostly bald with thin white hair, sharp bright eyes, deep wrinkles, a faded patched indigo kimono, ink on his fingers, often holding a brush. Oei: his daughter, an Edo-period woman in her thirties to forties, plain dark kimono, hair simply tied up, calm strong face, also a painter with ink on her fingers. All clothing, buildings and tools are historical Edo-period Japan.",
+ "thumb_scene": "Old Hokusai sitting alone at a low desk at night in a small cluttered room, painting a large dramatic sea wave on a big sheet of paper by the light of a paper lantern, his eyes shining with passion",
+ "art_scenes": [
+  "Night in a tiny cluttered Edo rented room full of paper scraps and brushes, old Hokusai painting by a lantern, his daughter Oei painting beside him",
+  "Hokusai and Oei pulling a small cart of belongings through a narrow Edo alley, moving house again, neighbors watching with amused faces",
+  "Hokusai in his sixties quickly sketching people in a busy Edo street market, a small sketchbook in his hand",
+  "Dawn on a riverbank, Hokusai sketching a distant Mount Fuji, mist on the water",
+  "Hokusai at his low desk drawing a huge curling sea wave with small boats on a large sheet, completely focused",
+  "In an Edo woodblock print workshop, carvers and printers at work, Hokusai looking up at fresh prints hanging to dry",
+  "A crowd of Edo townspeople gathered in front of a print shop, excitedly looking at landscape prints of Mount Fuji",
+  "Night, Hokusai and Oei eating a simple meal among piles of paper, both laughing",
+  "Hokusai at about seventy-five writing in a small book by an oil lamp, determined eyes",
+  "Night, Hokusai and Oei standing in the street watching their house burn in the distance, holding only a few brushes",
+  "The morning after the fire, Hokusai sitting among the ashes, picking up a brush and smiling a little",
+  "Very old Hokusai walking with a cane along a long mountain road toward a far village in the hills",
+  "A countryside village with chestnut trees, a kind merchant bowing to welcome old Hokusai at a wooden gate",
+  "Inside a temple hall, old Hokusai painting a colorful phoenix on a huge wooden ceiling panel laid on the floor, helpers holding lanterns",
+  "Old Hokusai resting on the veranda of a village house watching gentle snow fall, a cup of tea in his hands",
+  "Oei painting alone at night by lantern light, her face calm and serious",
+  "Dawn light, very old Hokusai lying on his futon smiling, holding a brush in his thin hand, Oei sitting beside him",
+  "Dawn, a quiet view of Mount Fuji over the sea with gentle waves and a single small boat"
+ ],
+ "thumb_catch": "葛飾北斎、九十歳まで、描きつづけた",
+ "thumb_avoid": [
+  [
+   880,
+   140,
+   1100,
+   360
+  ]
+ ],
+ "thumb_size": 88,
+ "title_say": "葛飾北斎、九十歳まで描きつづけた人",
+ "art_chapters": [
+  "「おうい。」",
+  "次の朝は、すっきりと晴れて",
+  "北斎さんはよく町を歩きました",
+  "まだ暗いうちに",
+  "さいごまで残ったのは波",
+  "絵描きの仕事は",
+  "お正月の絵草紙屋は",
+  "絵は売れに売れました",
+  "七十五になった年の",
+  "その夜は、強い風が",
+  "朝になりました",
+  "それから、北斎さんは、ひとつの決まり",
+  "小布施の村は",
+  "八十九の年です",
+  "小布施に雪がふりました",
+  "北斎さんは、ときどき、弟子たちに",
+  "九十の春でした",
+  "夜あけの海です"
+ ],
+ "art_extra": [
+  [
+   1,
+   "日がくれて、行灯に火をいれると"
+  ],
+  [
+   1,
+   "けれど、楽しい日ばかりでは"
+  ],
+  [
+   4,
+   "富士のつぎは、滝でした"
+  ],
+  [
+   1,
+   "けれど、それからまもなく、つらい"
+  ],
+  [
+   18,
+   "それから、何年かあとの"
+  ],
+  [
+   1,
+   "せまい長屋の、紙だらけの"
+  ]
+ ],
+ "image_prompt": "Old Hokusai sitting alone at a low desk at night in a small cluttered room, painting a large dramatic sea wave on a big sheet of paper by the light of a paper lantern, his eyes shining with passion",
+ "intro": "世界でいちばん有名な波を描いた絵師、葛飾北斎。引っこしは九十三回、部屋は紙だらけ。六十八で倒れ、八十で火事にすべてを焼かれても、次の朝には、灰の中から筆をひろいあげました。「百十になれば、点のひとつまで生きているようになる」。そう言って笑う父のとなりには、いつも、同じ絵描きの娘、お栄がいました。父と娘の、笑って泣ける九十年の物語です。※史実をもとに、会話や場面には創作をまじえています。",
+ "hook": "八十で、すべてを焼かれた次の朝。その人は、灰の中から、筆をひろいあげました。",
+ "question": "あなたの名前を、用もないのに呼んでくれた人は、だれですか？",
+ "ending_line": "今夜もどこかで、おうい、と、やさしい声が、あなたを呼んでいます。",
+ "yt_title": "【寝ながら聴く2時間】八十歳で全部焼けた。それでも筆をひろった葛飾北斎と、娘お栄の生涯｜偉人の生涯｜睡眠導入・朗読｜寝落ち書房",
+ "short_title": "「あと五年で、ほんものの絵描きになれるのに」九十歳の北斎が娘に言った言葉 #葛飾北斎 #睡眠朗読 #寝落ち書房",
+ "tags": [
+  "寝ながら聴く",
+  "睡眠導入",
+  "朗読",
+  "睡眠朗読",
+  "寝落ち",
+  "葛飾北斎",
+  "お栄",
+  "偉人の生涯",
+  "歴史",
+  "江戸時代",
+  "浮世絵",
+  "父と娘",
+  "感動する話",
+  "睡眠用",
+  "波の音",
+  "寝落ち書房"
+ ]
+}

@@ -958,5 +958,80 @@
   "surface": "かあさま",
   "pronunciation": "カアサマ",
   "accent_type": 1
+ },
+ {
+  "surface": "北斎",
+  "pronunciation": "ホクサイ",
+  "accent_type": 0
+ },
+ {
+  "surface": "お栄",
+  "pronunciation": "オエイ",
+  "accent_type": 0
+ },
+ {
+  "surface": "応為",
+  "pronunciation": "オウイ",
+  "accent_type": 1
+ },
+ {
+  "surface": "鴻山",
+  "pronunciation": "コウザン",
+  "accent_type": 1
+ },
+ {
+  "surface": "小布施",
+  "pronunciation": "オブセ",
+  "accent_type": 0
+ },
+ {
+  "surface": "岩松院",
+  "pronunciation": "ガンショウイン",
+  "accent_type": 3
+ },
+ {
+  "surface": "勝川",
+  "pronunciation": "カツカワ",
+  "accent_type": 2
+ },
+ {
+  "surface": "春章",
+  "pronunciation": "シュンショウ",
+  "accent_type": 1
+ },
+ {
+  "surface": "春朗",
+  "pronunciation": "シュンロウ",
+  "accent_type": 1
+ },
+ {
+  "surface": "摺師",
+  "pronunciation": "スリシ",
+  "accent_type": 2
+ },
+ {
+  "surface": "彫師",
+  "pronunciation": "ホリシ",
+  "accent_type": 2
+ },
+ {
+  "surface": "富嶽",
+  "pronunciation": "フガク",
+  "accent_type": 1
+ },
+ {
+  "surface": "時太郎",
+  "pronunciation": "トキタロウ",
+  "accent_type": 1
+ },
+ {
+  "surface": "鉄蔵",
+  "pronunciation": "テツゾウ",
+  "accent_type": 1
+ },
+ {
+  "surface": "櫓",
+  "pronunciation": "ロ",
+  "accent_type": 1
  }
 ]
