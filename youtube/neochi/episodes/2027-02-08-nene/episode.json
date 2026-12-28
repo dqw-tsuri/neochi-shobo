@@ -30,5 +30,13 @@
   "Night in a peaceful temple garden on a hillside, old Nene as a nun in a white head covering and gray robe sitting on the veranda, the full moon reflected in a still pond, the lights of the old capital far below"
  ],
  "thumb_catch": "秀吉の妻ねね、天下人を、支えた人",
- "thumb_size": 88
+ "thumb_size": 88,
+ "thumb_avoid": [
+  [
+   900,
+   245,
+   1008,
+   358
+  ]
+ ]
 }

@@ -30,5 +30,19 @@
   "Night, very old Ieyasu sitting on a veranda with his little grandchildren leaning on him, all looking at a full moon above a quiet sleeping town and Mount Fuji far away"
  ],
  "thumb_catch": "徳川家康、人質の少年が、天下をとるまで",
- "thumb_size": 88
+ "thumb_size": 88,
+ "thumb_avoid": [
+  [
+   870,
+   220,
+   975,
+   328
+  ],
+  [
+   1028,
+   372,
+   1135,
+   460
+  ]
+ ]
 }
