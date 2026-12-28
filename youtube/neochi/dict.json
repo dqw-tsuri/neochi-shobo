@@ -788,5 +788,30 @@
   "surface": "市場",
   "pronunciation": "イチバ",
   "accent_type": 1
+ },
+ {
+  "surface": "浩一",
+  "pronunciation": "コウイチ",
+  "accent_type": 2
+ },
+ {
+  "surface": "和也",
+  "pronunciation": "カズヤ",
+  "accent_type": 1
+ },
+ {
+  "surface": "春江",
+  "pronunciation": "ハルエ",
+  "accent_type": 1
+ },
+ {
+  "surface": "兄ちゃん",
+  "pronunciation": "ニイチャン",
+  "accent_type": 1
+ },
+ {
+  "surface": "かもめ丸",
+  "pronunciation": "カモメマル",
+  "accent_type": 0
  }
 ]

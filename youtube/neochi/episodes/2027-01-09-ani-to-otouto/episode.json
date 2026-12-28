@@ -1,0 +1,108 @@
+{
+ "kind": "original",
+ "series": "人生の、やりなおし",
+ "title": "丘の上の家と、ふたりの兄弟",
+ "publish": "2027-01-09",
+ "publish_time": "20:00",
+ "publish_at": "2027-01-09T20:00:00+09:00",
+ "short_at": "2027-01-12 20:00",
+ "total_min": 120,
+ "art_characters": "Koichi: the older brother in his late fifties, tall and sturdy, very short gray hair, serious face, dark navy work jacket. Kazuya: the younger brother in his early fifties, slimmer, slightly long messy dark hair with some gray, light stubble, black wool coat. Kenji: a slim Japanese man in his mid-50s, short graying hair, thin silver glasses, white shirt and navy apron. Tomi: a small elderly Japanese woman in her late 70s, white hair in a neat bun, indigo apron. Kazuko: a woman of about sixty, short gray-streaked bob, beige coat, lavender sweater, red-brown scarf. Shigeo: her husband in his early sixties, thinning gray hair, brown down jacket. Sachiko: a woman of about sixty, short curly permed hair, round glasses on a chain, navy vest. The old family house: a small weathered wooden house with a tiled roof on a hill above the harbor. The small seaside diner: an old one-story wooden building with a dark blue noren curtain (plain, no letters) and a warm paper lantern.",
+ "thumb_scene": "Koichi and Kazuya sitting side by side but a little apart on the wooden veranda of the old family house on the hill at night, both looking down at the moonlit harbor, a single warm light behind them inside the house",
+ "art_scenes": [
+  "Night, inside the dusty old family house, Koichi pulling the string of a dim bare light bulb, Kazuya standing silently at the doorway with his bag",
+  "Morning, the two brothers carrying cardboard boxes in silence in a cluttered old living room, dusty sunlight through the windows",
+  "Kazuya kneeling in front of an open closet, finding an old child's crayon drawing of two boys and a boat taped inside the door",
+  "In the old kitchen, Koichi angrily pointing at Kazuya, Kazuya turning his back and looking out the window",
+  "Noon, Kazuya alone on the seawall with a can of coffee, looking at a small old wooden fishing boat pulled up on the shore",
+  "Inside the diner, Kazuya sitting at the counter, Kenji listening quietly across the counter, Tomi gently patting Kazuya's shoulder",
+  "Koichi alone in the house kneeling before a small Buddhist family altar with a photo of an old smiling woman, thin incense smoke rising",
+  "Koichi opening an old wooden drawer and finding a thick bundle of envelopes tied with string",
+  "Evening light, Koichi reading one of the letters, his hand over his mouth, tears in his eyes",
+  "Night, Koichi walking quickly down the sloping lane with a flashlight toward the warm lantern of the diner",
+  "Inside the diner, the two brothers sitting side by side at the counter not looking at each other, Kenji setting down two bowls of simmered mackerel in miso",
+  "Night, the two brothers walking up the hill side by side under the stars, a little distance between them",
+  "Next morning, the brothers together fixing a stuck old wooden sliding shutter of the house, both laughing",
+  "Bright day on the beach, the brothers washing their late father's small old wooden boat with brushes and buckets",
+  "In the dusty attic, the brothers looking at an old faded photo of a family of four standing on that small boat",
+  "Afternoon on the veranda of the house, the brothers with Kenji, Tomi, Kazuko, Shigeo and Sachiko drinking tea and eating mandarins, the sea below",
+  "Sunset, the two brothers sitting together in the small boat on the shore, shoulders touching, the orange sea behind them",
+  "Dawn, a wide view of the whole little seaside town, the diner's lantern lit by the harbor, the house on the hill with warm windows, a bus coming along the coast road"
+ ],
+ "thumb_catch": "仲たがいの兄弟、母がのこした手紙",
+ "thumb_avoid": [
+  [
+   880,
+   330,
+   1050,
+   500
+  ],
+  [
+   1150,
+   330,
+   1300,
+   480
+  ]
+ ],
+ "thumb_size": 88,
+ "title_say": "丘の上の家とふたりの兄弟",
+ "art_chapters": [
+  "ぱちん、とひもを引く音",
+  "つぎの朝はよく晴れました",
+  "お昼まえ、和也さんは",
+  "けんかになったのは",
+  "堤防の石は",
+  "とみ食堂の戸をあけると",
+  "そのころ、丘の上の家では",
+  "立ち上がろうとしたとき、仏壇",
+  "窓のそとがすこしずつ赤く",
+  "気がつくと、窓のそとはすっかり",
+  "店の中がしんとしました",
+  "店を出ると",
+  "つぎの朝、和也さんは、とんとん",
+  "お昼まえに、ふたりは浜",
+  "午後は、屋根うら",
+  "縁側に出てみると",
+  "日がかたむきました",
+  "夜明けまえのしおみ町です"
+ ],
+ "art_extra": [
+  [
+   7,
+   "その夜、仏壇の前で"
+  ],
+  [
+   11,
+   "そのあと、ふたりは、とみ食堂へ"
+  ],
+  [
+   12,
+   "その晩、ふたりは、お母さんの台所で"
+  ]
+ ],
+ "image_prompt": "Koichi and Kazuya sitting side by side but a little apart on the wooden veranda of the old family house on the hill at night, both looking down at the moonlit harbor, a single warm light behind them inside the house",
+ "intro": "二十年、口をきいていない兄と弟が、亡き母の家をかたづけるために、丘の上の家へ帰ってきました。古いたんすの奥から出てきたのは、二百通をこえる手紙と、「ふたりで、いっしょにあけること」と書かれた、母の封筒。言えなかったことばが、ひと晩かけて、ほどけていきます。しおみ町の三つのおはなしの、さいごの一夜です。",
+ "hook": "二十年、口をきかなかった兄弟が、母の家で見つけたのは、二百通の手紙でした。",
+ "question": "あなたには、もう一度、名前を呼んでほしい人が、いますか？",
+ "ending_line": "あなたの海にも、小さな星がひとつ、いつまでも、ともっていますように。",
+ "yt_title": "【寝ながら聴く2時間】二十年口をきかなかった兄弟。亡き母のたんすから、二百通の手紙が出てきた夜｜人生の、やりなおし｜睡眠導入・朗読｜寝落ち書房",
+ "short_title": "仲たがいして二十年。母のたんすを開けたら、弟の手紙が二百通 #睡眠朗読 #泣ける話 #寝落ち書房",
+ "tags": [
+  "寝ながら聴く",
+  "睡眠導入",
+  "朗読",
+  "睡眠朗読",
+  "寝落ち",
+  "人生の、やりなおし",
+  "兄弟",
+  "仲直り",
+  "母の手紙",
+  "五十代",
+  "家族の話",
+  "泣ける話",
+  "心があたたまる話",
+  "睡眠用",
+  "波の音",
+  "寝落ち書房"
+ ]
+}
