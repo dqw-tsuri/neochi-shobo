@@ -1,0 +1,102 @@
+{
+ "kind": "original",
+ "series": "人生の、やりなおし",
+ "title": "夜行バスで、海を見にいく",
+ "publish": "2027-01-07",
+ "publish_time": "20:00",
+ "publish_at": "2027-01-07T20:00:00+09:00",
+ "short_at": "2027-01-10 20:00",
+ "total_min": 120,
+ "art_characters": "Kazuko: a Japanese woman of about sixty, short bob hair with some gray, gentle tired eyes, beige coat over a lavender knit sweater, long brown skirt, a rose-pink rolling suitcase. Sachiko: a Japanese woman of about sixty, short curly permed hair, round glasses on a chain, a navy vest, cheerful face. Shigeo: Kazuko's husband in his early sixties, thinning gray hair, stern quiet face, brown down jacket. Kenji: a slim Japanese man in his mid-50s, short graying hair, thin silver glasses, white shirt and navy apron. Tomi: a small elderly Japanese woman in her late 70s, white hair in a neat bun, indigo apron. The small seaside diner: an old one-story wooden building with a dark blue noren curtain (plain, no letters) and a warm paper lantern by the door.",
+ "thumb_scene": "Kazuko sitting alone by the curtained window of a dark night highway bus, her face softly lit by passing highway lights, holding a small bundle of old letters tied with a ribbon on her lap, a faint glimpse of the dawn sea far outside",
+ "art_scenes": [
+  "Night, Kazuko standing alone in a quiet family dining room after her son's wedding, a vase of leftover wedding flowers on the table, her husband Shigeo asleep on the sofa in front of a glowing TV",
+  "Late night, Kazuko writing a short note at the kitchen table under a small lamp, the rose-pink suitcase standing beside her chair",
+  "A city night bus terminal, Kazuko with her rose-pink suitcase stepping up into a big night highway bus, bright lights around",
+  "Inside the dark night bus, Kazuko by the curtained window, orange highway lights passing outside, other passengers asleep",
+  "Dawn at a small harbor, the bus driving away, Kazuko with her suitcase looking at the small seaside diner with its warm lantern lit",
+  "Inside the diner, Kenji in his apron serving Kazuko a breakfast tray at the counter, Tomi sitting on a stool and smiling",
+  "Kazuko at the counter opening an old tin box full of faded letters, Tomi leaning in curiously",
+  "Kazuko walking up a narrow sloping lane of the seaside town holding an old envelope, small houses and the sea below",
+  "Kazuko standing in front of a small old house with its wooden shutters closed and weeds in the garden, looking lost",
+  "Inside a tiny seaside post office, Sachiko behind the counter recognizing Kazuko, both women covering their mouths in surprise",
+  "Afternoon on the seawall, Kazuko and Sachiko sitting side by side laughing, holding warm canned drinks, the calm sea in front",
+  "Night in Sachiko's small house, the two women at a kotatsu table with mandarins, reading old letters spread out, warm lamp",
+  "Kazuko alone looking down at her phone on the kotatsu showing many missed calls, a thoughtful worried face",
+  "Early morning harbor market, Kazuko and Sachiko walking among fish stalls with fishermen and steam rising",
+  "Afternoon, Kazuko alone on a winter beach picking up small pieces of sea glass, holding one up to the light",
+  "Evening, Shigeo stepping off a local bus at the harbor, awkwardly holding a soft red-brown scarf in his hands, looking around",
+  "Sunset on the seawall, Shigeo and Kazuko sitting side by side, he gently puts the red-brown scarf around her neck, her eyes wet and smiling",
+  "Night, two middle-aged brothers in dark coats standing far apart in front of a dark empty old house on a hill, not looking at each other, the diner's lantern glowing far below"
+ ],
+ "thumb_catch": "置き手紙ひとつ、六十歳の夜行バス",
+ "thumb_avoid": [
+  [
+   830,
+   240,
+   1000,
+   420
+  ]
+ ],
+ "thumb_size": 88,
+ "title_say": "夜行バスで海を見にいく",
+ "art_chapters": [
+  "一月四日の夜のことです",
+  "台所のあかりをつけると",
+  "電車を乗りついで",
+  "ぷつん、と車内のあかり",
+  "坂をくだって、港の",
+  "店の中は、うそのように",
+  "和子さんは、かばんから、おせんべい",
+  "外へ出ると、つめたくて",
+  "ちょうど、二百八段目",
+  "港の近くに小さな郵便局",
+  "お昼休み、ふたりは",
+  "その晩は、さっちゃんの家",
+  "さっちゃんがお風呂に",
+  "つぎの朝、まだ薄暗い",
+  "午後、さっちゃんが仕事に",
+  "空がすみれ色に変わるころ",
+  "ふたりは堤防にすわりました",
+  "さいごの晩ごはんを食べに"
+ ],
+ "art_extra": [
+  [
+   6,
+   "その日のお昼、食堂の"
+  ],
+  [
+   6,
+   "その晩、とみ食堂の"
+  ],
+  [
+   8,
+   "次の日、さっちゃんは仕事を"
+  ]
+ ],
+ "image_prompt": "Kazuko sitting alone by the curtained window of a dark night highway bus, her face softly lit by passing highway lights, holding a small bundle of old letters tied with a ribbon on her lap, a faint glimpse of the dawn sea far outside",
+ "intro": "息子の結婚式が終わった、つぎの夜。六十歳の和子さんは、置き手紙をひとつ残して、夜行バスに乗りました。かばんの中には、四十年前に出せなかった一通の手紙。海辺の町で待っていたのは、いちばん会いたかった人と、口べたな夫の、ほんとうの気持ちでした。「海辺の食堂を、つぐ人」につづく、しおみ町のおはなしです。",
+ "hook": "海を見にいってきます。置き手紙は、たった、それだけでした。",
+ "question": "あなたには、いまも、返事を書けずにいる人が、いますか？",
+ "ending_line": "あなたの出せなかったことばも、いつか、やさしい波にのって、届きますように。",
+ "yt_title": "【寝ながら聴く2時間】六十歳、置き手紙ひとつで夜行バスへ。四十年前に出せなかった手紙が、届いた日｜人生の、やりなおし｜睡眠導入・朗読｜寝落ち書房",
+ "short_title": "息子の結婚式の次の夜、母は置き手紙ひとつで夜行バスに乗りました #睡眠朗読 #泣ける話 #寝落ち書房",
+ "tags": [
+  "寝ながら聴く",
+  "睡眠導入",
+  "朗読",
+  "睡眠朗読",
+  "寝落ち",
+  "人生の、やりなおし",
+  "夜行バス",
+  "六十代",
+  "夫婦の話",
+  "文通",
+  "手紙",
+  "泣ける話",
+  "心があたたまる話",
+  "睡眠用",
+  "波の音",
+  "寝落ち書房"
+ ]
+}

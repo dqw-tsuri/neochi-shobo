@@ -552,7 +552,10 @@ def script_hash(d):
     h = hashlib.sha1(open(f"{d}/script.txt", "rb").read())
     h.update(PROC.encode())
     if os.path.exists(DICT):
-        h.update(open(DICT, "rb").read())
+        # この回の文に出てくる語だけ（ほかの回のために辞書を足しても、読みのチェックをやり直さなくていいように・2026/12/29）
+        body = open(f"{d}/script.txt").read() + (open(f"{d}/episode.json").read() if os.path.exists(f"{d}/episode.json") else "")
+        used = [w for w in json.load(open(DICT)) if w["surface"] in body]
+        h.update(json.dumps(used, ensure_ascii=False, sort_keys=True).encode())
     if os.path.exists(f"{d}/episode.json"):
         # 読み上げる部分だけ（公開日時などを変えても、読みのチェックをやり直さなくていいように）
         ep = json.load(open(f"{d}/episode.json"))
@@ -1416,6 +1419,18 @@ def auto():
         open(os.environ["GITHUB_OUTPUT"], "a").write(f"more={'true' if more else 'false'}\n")
 
 
+def yomi():
+    """読みのチェック表だけを作る（組み立て中でも待たずに動く。yomi.yml・2026/12/29）。"""
+    for name in sorted(os.listdir(ROOT)):
+        d = f"{ROOT}/{name}"
+        if not (os.path.exists(f"{d}/episode.json") and os.path.exists(f"{d}/script.txt")) or os.path.exists(f"{d}/done.json"):
+            continue
+        y = f"{d}/yomi.md"
+        if yomi_checked(d) or (os.path.exists(y) and f"hash: {script_hash(d)}" in open(y).read()):
+            continue
+        log("== 読みのチェック表を作る:", name); step_yomi(d)
+
+
 def selftest():
     """声・Gemini・リリースなしで、絵と動画の組み立てだけ試す。"""
     out = "build/selftest"
@@ -1432,4 +1447,4 @@ def selftest():
 
 
 if __name__ == "__main__":
-    {"auto": auto, "selftest": selftest, "sample": sample}[sys.argv[1]]()
+    {"auto": auto, "selftest": selftest, "yomi": yomi, "sample": sample}[sys.argv[1]]()

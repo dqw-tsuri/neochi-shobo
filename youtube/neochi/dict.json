@@ -728,5 +728,30 @@
   "surface": "煮魚",
   "pronunciation": "ニザカナ",
   "accent_type": 2
+ },
+ {
+  "surface": "和子",
+  "pronunciation": "カズコ",
+  "accent_type": 1
+ },
+ {
+  "surface": "茂雄",
+  "pronunciation": "シゲオ",
+  "accent_type": 0
+ },
+ {
+  "surface": "幸子",
+  "pronunciation": "サチコ",
+  "accent_type": 1
+ },
+ {
+  "surface": "直樹",
+  "pronunciation": "ナオキ",
+  "accent_type": 1
+ },
+ {
+  "surface": "坂本",
+  "pronunciation": "サカモト",
+  "accent_type": 0
  }
 ]
