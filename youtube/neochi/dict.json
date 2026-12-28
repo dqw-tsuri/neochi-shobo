@@ -1208,5 +1208,20 @@
   "surface": "歯ごたえ",
   "pronunciation": "ハゴタエ",
   "accent_type": 2
+ },
+ {
+  "surface": "縁がわ",
+  "pronunciation": "エンガワ",
+  "accent_type": 0
+ },
+ {
+  "surface": "三毛ねこ",
+  "pronunciation": "ミケネコ",
+  "accent_type": 0
+ },
+ {
+  "surface": "だいき",
+  "pronunciation": "ダイキ",
+  "accent_type": 1
  }
 ]
