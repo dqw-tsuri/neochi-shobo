@@ -1353,5 +1353,60 @@
   "surface": "高台寺",
   "pronunciation": "コウダイジ",
   "accent_type": 0
+ },
+ {
+  "surface": "竹千代",
+  "pronunciation": "タケチヨ",
+  "accent_type": 2
+ },
+ {
+  "surface": "徳川家康",
+  "pronunciation": "トクガワイエヤス",
+  "accent_type": 5
+ },
+ {
+  "surface": "元忠",
+  "pronunciation": "モトタダ",
+  "accent_type": 2
+ },
+ {
+  "surface": "三河",
+  "pronunciation": "ミカワ",
+  "accent_type": 1
+ },
+ {
+  "surface": "一里",
+  "pronunciation": "イチリ",
+  "accent_type": 2
+ },
+ {
+  "surface": "元和",
+  "pronunciation": "ゲンナ",
+  "accent_type": 1
+ },
+ {
+  "surface": "ななつ",
+  "pronunciation": "ナナツ",
+  "accent_type": 2
+ },
+ {
+  "surface": "みっつ",
+  "pronunciation": "ミッツ",
+  "accent_type": 3
+ },
+ {
+  "surface": "むっつ",
+  "pronunciation": "ムッツ",
+  "accent_type": 3
+ },
+ {
+  "surface": "やっつ",
+  "pronunciation": "ヤッツ",
+  "accent_type": 3
+ },
+ {
+  "surface": "ここのつ",
+  "pronunciation": "ココノツ",
+  "accent_type": 2
  }
 ]
