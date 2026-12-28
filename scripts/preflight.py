@@ -27,18 +27,18 @@ def check(d):
     need(os.path.exists(sp), "script.txt がある")
     lines = [l.rstrip("\n") for l in open(sp)] if os.path.exists(sp) else []
     body = [l.strip() for l in lines if l.strip()]
-    text = "".join(re.sub(r"^〔男〕", "", l) for l in body)
+    text = "".join(re.sub(r"^(〔(男|静|緊|哀|余|嬉|驚)〕)+", "", l) for l in body)
 
     hedge = [l for l in body if re.search(r"(と|とも)(言われ|いわれ|伝えられ|つたえられ)|諸説", l)]
     need(not hedge, f"「〜と言われていた／伝えられています／諸説」がない {hedge[:2]}")
     head = [l for l in body if re.fullmatch(r".{0,14}(めのおはなし|第[一二三四五六七八九十0-9]+[話章幕部]|おわりのおはなし|最終話|プロローグ|エピローグ).{0,14}[。]?", l)]
     need(not head, f"「第一話」「〇〇めのおはなし」などの見出しがない {head[:2]}")
-    long_ = [l for l in body if len(re.sub(r"^〔男〕", "", l)) > 150]
+    long_ = [l for l in body if len(re.sub(r"^(〔(男|静|緊|哀|余|嬉|驚)〕)+", "", l)) > 150]
     need(not long_, f"1行150字以内 {long_[:1]}")
     cut = [l for l in body if not re.search(r"[。！？」』…）]$", l)]
     need(not cut, f"1行＝1文（文の途中で行を切っていない） {cut[:3]}")
-    man = [l for l in body if "〔男〕" in l[1:]]
-    need(not man, f"〔男〕は行の頭だけ {man[:1]}")
+    man = [l for l in body if re.search(r"〔", re.sub(r"^(〔(男|静|緊|哀|余|嬉|驚)〕)+", "", l))]
+    need(not man, f"〔男〕〔静〕などの印は行の頭だけ・決まった印だけ {man[:1]}")
     need("〓" not in text, "外字の目印（〓）がない")
     need("**" not in text and "#" not in text, "記号（** や #）がない")
     if new and ep.get("total_min", 60) >= 110:

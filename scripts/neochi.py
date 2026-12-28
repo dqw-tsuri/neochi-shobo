@@ -52,10 +52,40 @@ def speaker_id(role):
     raise SystemExit(f"VOICEVOX に {name} がない（エンジンが古い？）: {[x['name'] for x in sp]}")
 
 
+# 場面の型（2026/12/29 ボス「Gのままにしよう」）: 行の頭に〔静〕〔緊〕〔哀〕〔余〕〔嬉〕〔驚〕を付ける（読まない）。
+# (速さ, 高さ, 抑揚, 次の文までの間)。抑揚を上げるのはセリフ（嬉・驚）だけ。地の文は VOICE のまま
+TONES = {
+    "静": (0.85, -0.05, 0.90, 1.0),
+    "緊": (0.82, -0.04, 0.90, 1.2),
+    "哀": (0.82, -0.06, 0.90, 1.2),
+    "余": (0.80, -0.04, 0.90, 1.6),
+    "嬉": (0.86, 0.02, 1.35, 1.0),
+    "驚": (0.92, 0.03, 1.30, 0.8),
+}
+DIALOGUE_TONE = "嬉"   # 型の付いていない「」のセリフ
+TAG_RE = re.compile(r"^〔(男|静|緊|哀|余|嬉|驚)〕")
+
+
+def parse_line(text):
+    """行の頭の印を外して (声, 型, 本文) を返す。〔男〕と型はどちらが先でもよい。"""
+    role, tone = "narrator", None
+    while True:
+        m = TAG_RE.match(text)
+        if not m:
+            break
+        if m.group(1) == "男":
+            role = "male" if VOICES.get("male") else "narrator"
+        else:
+            tone = m.group(1)
+        text = text[m.end():].strip()
+    if tone is None and text.startswith("「"):
+        tone = DIALOGUE_TONE
+    return role, tone, text
+
+
 def split_role(text):
-    if text.startswith(MALE_MARK):
-        return ("male" if VOICES.get("male") else "narrator"), text[len(MALE_MARK):].strip()
-    return "narrator", text
+    role, _, body = parse_line(text)
+    return role, body
 
 
 def credit_names(lines):
@@ -286,6 +316,41 @@ def cap_pitch(q):
     return q
 
 
+JUMP_UP = 0.10      # となりの音へ上がる幅の上限（log ピッチ）。急に上がる所でジジッと鳴る（なーにーの「にー」・語尾の上げ）2026/12/29
+END_UP = 0.06       # 行の最後の音は、1つ前よりこれ以上上げない（問いかけ以外）
+ASK_UP = 0.12       # 問いかけ（？）の最後の上げの上限
+SMOOTHED = []       # 高さをならした行（noise.md に出す）
+
+
+def smooth_pitch(q, text="", inton=0.90):
+    """雑音の元になる「急な上がり」をならす。音は聞けないので、高さの数字で決める:
+    ・となりの音より JUMP_UP 以上は上げない ・のばす音（ー・長い母音）は前より上げない
+    ・行の最後の音は前より END_UP（問いかけは ASK_UP）までしか上げない"""
+    prev, worst, n = None, 0.0, 0
+    ph = q.get("accent_phrases") or []
+    for j, p in enumerate(ph):
+        ms = p["moras"]
+        for i, m in enumerate(ms):
+            if m.get("pitch", 0) <= 0:
+                continue
+            if prev is not None:
+                up = m["pitch"] - prev
+                worst = max(worst, up)
+                last = j == len(ph) - 1 and i == len(ms) - 1
+                k = 0.90 / max(inton, 0.5)   # 抑揚を強くするとVOICEVOXが上がりを広げるので、その分だけ先にせまくする
+                lim = JUMP_UP * k
+                if m["text"] == "ー" or (m.get("vowel_length") or 0) > 0.22:
+                    lim = 0.0
+                if last:
+                    lim = min(lim, (ASK_UP if p.get("is_interrogative") else END_UP) * k)
+                if up > lim:
+                    m["pitch"] = prev + lim; n += 1
+            prev = m["pitch"]
+    if n:
+        SMOOTHED.append(f"{text}（{n}か所・いちばん大きい上がり {worst:.2f}）")
+    return q
+
+
 def fix_toki(q):
     """「とき（時）」が ト'キ（頭が高い）になるのを トキ'（2026/11/20 ボス指摘・CLAUDE.md）に直す。"""
     for p in q.get("accent_phrases") or []:
@@ -395,8 +460,13 @@ def noise_check(text, a, q):
 
 def tts(text):
     import array
-    q = cap_pitch(query(text))
+    _, tone, _ = parse_line(text)
+    it = TONES[tone][2] if tone else VOICE["intonationScale"]
+    q = smooth_pitch(cap_pitch(query(text)), text, it)
     q.update(VOICE)
+    if tone:
+        sp, pi, it, _ = TONES[tone]
+        q.update(speedScale=sp, pitchScale=pi, intonationScale=it)
     vol = VOICE["volumeScale"]
     for _ in range(3):
         q["volumeScale"] = vol
@@ -435,7 +505,9 @@ def synth_all(lines, workers=3, offsets=None):
             offsets.append(pos)
         b = res[i] if l else silence(0.7)
         if l and re.search(r"[。！？!?」』）…]$", l.strip()):
-            b += silence(SENT_GAP)  # 文と文のあいだを少し長く
+            tone = parse_line(l.strip())[1]
+            # 文と文のあいだ。型の付いた行は型の間（静かな場面・余韻は長め）。postPhonemeLength の0.8秒があるので、その分を引く
+            b += silence(max(SENT_GAP, TONES[tone][3] - 0.3) if tone else SENT_GAP)
         pcm.append(b)
         pos += len(b)
     return b"".join(pcm)
@@ -1068,6 +1140,7 @@ def step_build(d, release=True):
         g.write("# 雑音・音割れのチェック（声を作ったあとに自動）\n\n")
         g.write(f"音量を下げて作り直した行: {len(CLIPPED)}\n" + "".join(f"- {x}\n" for x in CLIPPED))
         g.write(f"\n雑音が出ていそうな行: {len(NOISY)}\n" + "".join(f"- {x}\n" for x in NOISY))
+        g.write(f"\n急な上がりをならした行（雑音よけ）: {len(SMOOTHED)}\n" + "".join(f"- {x}\n" for x in SMOOTHED))
     log(f"声の合成 {time.time()-t0:.0f}秒")
     gap = silence(2.0)
     narr = pcm_open + gap + pcm_body + gap + pcm_end
@@ -1261,7 +1334,7 @@ def sample():
         if os.path.exists(mp3) and os.path.exists(hf) and open(hf).read() == hashlib_of(f):
             continue
         lines = [l.strip() for l in open(f, encoding="utf-8").read().split("\n")]
-        CLIPPED.clear(); NOISY.clear()
+        CLIPPED.clear(); NOISY.clear(); SMOOTHED.clear()
         pcm = synth_all([l or None for l in lines])
         wav = f[:-4] + ".wav"
         write_wav(wav, pcm)
