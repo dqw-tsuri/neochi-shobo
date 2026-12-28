@@ -813,5 +813,115 @@
   "surface": "かもめ丸",
   "pronunciation": "カモメマル",
   "accent_type": 0
+ },
+ {
+  "surface": "伊能",
+  "pronunciation": "イノウ",
+  "accent_type": 2
+ },
+ {
+  "surface": "忠敬",
+  "pronunciation": "タダタカ",
+  "accent_type": 2
+ },
+ {
+  "surface": "至時",
+  "pronunciation": "ヨシトキ",
+  "accent_type": 2
+ },
+ {
+  "surface": "景敬",
+  "pronunciation": "カゲタカ",
+  "accent_type": 2
+ },
+ {
+  "surface": "忠誨",
+  "pronunciation": "タダノリ",
+  "accent_type": 2
+ },
+ {
+  "surface": "景保",
+  "pronunciation": "カゲヤス",
+  "accent_type": 2
+ },
+ {
+  "surface": "佐原",
+  "pronunciation": "サワラ",
+  "accent_type": 0
+ },
+ {
+  "surface": "蝦夷地",
+  "pronunciation": "エゾチ",
+  "accent_type": 2
+ },
+ {
+  "surface": "九十九里",
+  "pronunciation": "クジュウクリ",
+  "accent_type": 5
+ },
+ {
+  "surface": "源空寺",
+  "pronunciation": "ゲンクウジ",
+  "accent_type": 0
+ },
+ {
+  "surface": "貞兵衛",
+  "pronunciation": "テイベエ",
+  "accent_type": 1
+ },
+ {
+  "surface": "隼太",
+  "pronunciation": "ハヤタ",
+  "accent_type": 1
+ },
+ {
+  "surface": "三治郎",
+  "pronunciation": "サンジロウ",
+  "accent_type": 1
+ },
+ {
+  "surface": "閏",
+  "pronunciation": "ウルウ",
+  "accent_type": 0
+ },
+ {
+  "surface": "秀蔵",
+  "pronunciation": "ヒデゾウ",
+  "accent_type": 1
+ },
+ {
+  "surface": "小関",
+  "pronunciation": "オゼキ",
+  "accent_type": 1
+ },
+ {
+  "surface": "千住",
+  "pronunciation": "センジュ",
+  "accent_type": 1
+ },
+ {
+  "surface": "黒江町",
+  "pronunciation": "クロエチョウ",
+  "accent_type": 0
+ },
+ {
+  "surface": "亀島町",
+  "pronunciation": "カメジマチョウ",
+  "accent_type": 0
+ },
+ {
+  "surface": "犬若",
+  "pronunciation": "イヌワカ",
+  "accent_type": 0
+ },
+ {
+  "surface": "西別",
+  "pronunciation": "ニシベツ",
+  "accent_type": 0
+ },
+ {
+  "surface": "推歩",
+  "pronunciation": "スイホ",
+  "accent_type": 1
  }
 ]
