@@ -871,11 +871,11 @@ def art_batch_prompt3(ep, scenes):
             "Never draw vertical or portrait panels. Wide calm compositions with lots of space and scenery around the people:")
     lines = ["Please create THREE separate images in this one reply, one after the other. "
              "All three are for the same bedtime audiobook, in exactly the same art style, colors and characters.",
-             f"Style for all images: {STYLE}", ""]
+             f"Style for all images: {ep.get('art_style') or STYLE}", ""]
     if ep.get("art_characters"):
         lines += [f"Characters (draw them exactly the same in every image and every panel): {ep['art_characters']}", ""]
     lines += [f"IMAGE 1 (thumbnail, one single large wide 16:9 picture, high detail, NOT a grid): {thumb}. "
-             "One main subject, large and clear, on the right half. Keep the upper-left area dark and empty for title text.", "",
+             "One main subject, large and clear, on the right half. " + (ep.get("thumb_space") or "Keep the upper-left area dark and empty for title text."), "",
              f"IMAGE 2 ({grid}"]
     for i, sc in enumerate(scenes[:9], 1):
         lines.append(f"Panel {i}: {sc}.")
