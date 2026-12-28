@@ -682,5 +682,11 @@
   "surface": "カレー",
   "pronunciation": "カレー",
   "accent_type": 0
+ },
+ {
+  "surface": "永亜",
+  "pronunciation": "トア",
+  "accent_type": 1,
+  "word_type": "PROPER_NOUN"
  }
 ]
