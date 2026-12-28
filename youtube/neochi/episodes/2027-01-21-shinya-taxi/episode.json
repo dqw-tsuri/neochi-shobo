@@ -1,0 +1,124 @@
+{
+ "kind": "original",
+ "series": "真夜中にはたらく人たち",
+ "title": "深夜二時、同じ住所を告げるお客さん",
+ "publish": "2027-01-21",
+ "publish_time": "20:00",
+ "publish_at": "2027-01-21T20:00:00+09:00",
+ "short_at": "2027-01-24 20:00",
+ "total_min": 120,
+ "art_characters": "Yoko: a Japanese woman taxi driver of about fifty-six, short neat dark hair with a little gray, kind tired eyes, white shirt, dark navy vest and white driving gloves. Mr. Tokuda: a thin Japanese old man of about eighty-five, gray wool coat, flat cap, gentle face, often holding a small brown paper bag. Mrs. Hara: a cheerful elderly neighbor woman of about eighty in an apron and cardigan. The taxi: an old-fashioned dark green Japanese taxi with a small roof lamp (plain, no letters). A quiet modern Japanese city at night.",
+ "thumb_scene": "Night, inside a dark green taxi, Yoko at the wheel looking into the rear-view mirror, in the back seat the old man Mr. Tokuda in his flat cap looking quietly out the window, orange streetlights sliding over them",
+ "art_scenes": [
+  "Late night in a quiet Japanese city, Yoko's dark green taxi waiting alone at a taxi stand under a streetlight",
+  "Inside the taxi, Yoko drinking a can of warm coffee, a small family photo clipped to the sun visor",
+  "Two in the morning at an empty station rotary, the old man Mr. Tokuda gently knocking on the taxi window",
+  "The taxi driving through empty night streets with blinking yellow traffic lights, Mr. Tokuda in the back seat looking out",
+  "The taxi stopped beside a dark empty parking lot in a quiet neighborhood, Mr. Tokuda standing at its edge",
+  "Yoko watching worriedly from the driver's seat as Mr. Tokuda stands alone in the empty lot under one lamp",
+  "The next night at the taxi stand, Mr. Tokuda raising his hand and smiling, Yoko surprised",
+  "Dawn at a taxi company garage, Yoko talking with an older male colleague over cans from a vending machine",
+  "Daytime, Yoko standing by the parking lot talking with the elderly neighbor Mrs. Hara who is watering potted plants",
+  "Mrs. Hara showing Yoko an old faded photo of a tiny bakery with a smiling young couple in front",
+  "Night, Mr. Tokuda in the back seat telling a story with a soft smile, Yoko listening through the rear-view mirror",
+  "A rainy night, taxi wipers moving, Yoko waiting alone at the stand, the old man not coming, her worried face",
+  "Night, Yoko standing at the lit entrance of a small care home, a night staff member talking to her at the door",
+  "Yoko and Mr. Tokuda sitting on a bench beside the parking lot at night with two cans of warm drink, both laughing",
+  "Mr. Tokuda handing Yoko the small brown paper bag, inside a round sweet bun, her eyes wet",
+  "Dawn, Yoko's taxi crossing an empty river bridge toward the sunrise, Yoko smiling",
+  "Morning in Yoko's small apartment, Yoko asleep on the sofa in her vest, the round sweet bun on the table in soft sunlight",
+  "Night, the lit entrance of a city hospital, a young night-shift nurse looking out of an upstairs window, Yoko's green taxi parked below"
+ ],
+ "thumb_catch": "深夜二時、空き地へ行く客",
+ "thumb_avoid": [
+  [
+   620,
+   400,
+   800,
+   580
+  ],
+  [
+   1000,
+   450,
+   1150,
+   600
+  ]
+ ],
+ "thumb_size": 88,
+ "title_say": "深夜二時、おなじ住所を告げるお客さん",
+ "image_prompt": "Night, inside a dark green taxi, Yoko at the wheel looking into the rear-view mirror, in the back seat the old man Mr. Tokuda in his flat cap looking quietly out the window, orange streetlights sliding over them",
+ "intro": "夜のタクシーを走らせて二十四年、五十六歳の洋子さん。深夜二時になると、おなじおじいさんが乗ってきて、おなじ住所を告げます。着いた先は、なんにもない駐車場。からっぽの紙袋をだいじにかかえたその人は、いったい、だれに会いに来ているのでしょう。夜明けの町にともっていた、小さなパン屋の灯りをめぐる、やさしい夜のおはなしです。",
+ "hook": "深夜二時。そのお客さんは、毎晩、おなじ住所を告げます。けれど、そこには、なんにもありませんでした。",
+ "question": "あなたにも、いつかお礼を言いたいと思っている人が、いますか？",
+ "ending_line": "緑色のタクシーの、小さな灯りが、あなたの夢の入り口まで、しずかにお送りします。",
+ "yt_title": "【寝ながら聴く2時間】深夜二時、毎晩おなじ空き地へ行くお客さん。夜のタクシーが、忘れていたお礼を言う日まで｜真夜中にはたらく人たち｜睡眠導入・朗読｜寝落ち書房",
+ "short_title": "深夜二時、毎晩おなじ空き地へ行くおじいさん。紙袋の中は、からっぽでした #泣ける話 #睡眠朗読 #寝落ち書房",
+ "tags": [
+  "寝ながら聴く",
+  "睡眠導入",
+  "朗読",
+  "睡眠朗読",
+  "寝落ち",
+  "真夜中にはたらく人たち",
+  "タクシー",
+  "夜勤",
+  "パン屋",
+  "親子の話",
+  "夫婦の話",
+  "泣ける話",
+  "心があたたまる話",
+  "睡眠用",
+  "波の音",
+  "寝落ち書房"
+ ],
+ "art_chapters": [
+  "^",
+  "自動販売機であたたかい缶コーヒー",
+  "こん、こん、と小さな音が",
+  "真夜中の大通りには",
+  "「お客さま。このへんが",
+  "そして駐車場のはしに",
+  "駅のほうから、グレーのコート",
+  "夜が明けて、東の空が",
+  "次の休みの日、洋子さんは",
+  "「ちょっと待ってて。いいもの",
+  "その夜、徳田さんはいつもの時間",
+  "次の夜は雨でした",
+  "駅の向こうの細い坂を",
+  "駐車場のわきには",
+  "駐車場のベンチにすわると",
+  "その朝、洋子さんは、遠まわり",
+  "部屋にもどると、カーテン",
+  "その夜の、二時になる"
+ ],
+ "art_extra": [
+  [
+   1,
+   "さいしょに乗せたのは"
+  ],
+  [
+   4,
+   "その週は、もうひとり"
+  ],
+  [
+   18,
+   "病院の夜の入り口"
+  ],
+  [
+   1,
+   "その年の暮れは"
+  ],
+  [
+   5,
+   "四人は、さくら町の"
+  ],
+  [
+   16,
+   "そして、帰る日の"
+  ],
+  [
+   13,
+   "「ああ、洋子さん。ちょうど"
+  ]
+ ]
+}
