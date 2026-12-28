@@ -13,6 +13,11 @@ import sys
 NEW_RULES_FROM = "2027-01-05"   # 2027年の決まり（2時間・最後の5分は海・ショートは3日後）が効く最初の回
 
 
+# 前に見つけた読みまちがい（yomi.md のカナの形）。見つけたらここに足す
+BAD_KANA = ["ブウトウ", "カヨッテ", "ヒョオニ", "ゲ'ンッテ", "ニワ'/イッテ", "ニワ/イッテ", "ツワ'/イッテ", "ブワ/イッテ", "モ'ツ/カナイ", "/レ'ン",
+            "シモ'/ウ", "シモ/ウ", "バカシャ", "クリイムショク", "ナ'オ/ヒサマ", "ゲンサン", "ス'マン/ガ", "チラ'ンシ", "ツ'イ/ト'", "キ'ノ/サツ"]
+
+
 def check(d):
     ng, ok = [], []
 
@@ -78,6 +83,10 @@ def check(d):
         sys.path.insert(0, os.path.dirname(__file__))
         from neochi import yomi_checked
         need(yomi_checked(d), "yomi_ok が今の台本の hash と同じ（全行の読み・アクセント・切れ目を見た）")
+        # 2026/12/29 目で見落とした読みまちがい（〇〇ない封筒＝ブウトウ、通って＝カヨッテ など）は、yomi.md のカナでも機械で止める
+        kana = re.sub(r"_", "", open(f"{d}/yomi.md").read())
+        bad = [b for b in BAD_KANA if b in kana] if new else []
+        need(not bad, f"yomi.md に、前に見つけた読みまちがいのカナがない {bad}")
     else:
         ng.append("yomi.md がまだない（読みの確認ができていない）")
 
