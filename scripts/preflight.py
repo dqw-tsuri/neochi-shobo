@@ -1,0 +1,98 @@
+"""寝落ち書房：組み立ての前に、ボスの決まりを全部機械で確かめる（2026/12/29 ボス「絶対忘れないプログラムしとけ」）。
+
+1つでも NG があると組み立ては止まる（neochi.py の step_build が最初に呼ぶ）。
+手元では  python3 scripts/preflight.py youtube/neochi/episodes/<回>  で一覧が出る。
+決まりを足すときは、ここに1つずつ書き足す（人の記憶にたよらない）。
+"""
+import datetime as dt
+import json
+import os
+import re
+import sys
+
+NEW_RULES_FROM = "2027-01-05"   # 2027年の決まり（2時間・最後の5分は海・ショートは3日後）が効く最初の回
+
+
+def check(d):
+    ng, ok = [], []
+
+    def need(cond, msg):
+        (ok if cond else ng).append(msg)
+
+    ep = json.load(open(f"{d}/episode.json"))
+    new = ep.get("publish", "") >= NEW_RULES_FROM
+
+    # --- 台本 ---
+    sp = f"{d}/script.txt"
+    need(os.path.exists(sp), "script.txt がある")
+    lines = [l.rstrip("\n") for l in open(sp)] if os.path.exists(sp) else []
+    body = [l.strip() for l in lines if l.strip()]
+    text = "".join(re.sub(r"^〔男〕", "", l) for l in body)
+
+    hedge = [l for l in body if re.search(r"(と|とも)(言われ|いわれ|伝えられ|つたえられ)|諸説", l)]
+    need(not hedge, f"「〜と言われていた／伝えられています／諸説」がない {hedge[:2]}")
+    head = [l for l in body if re.fullmatch(r".{0,14}(めのおはなし|第[一二三四五六七八九十0-9]+[話章幕部]|おわりのおはなし|最終話|プロローグ|エピローグ).{0,14}[。]?", l)]
+    need(not head, f"「第一話」「〇〇めのおはなし」などの見出しがない {head[:2]}")
+    long_ = [l for l in body if len(re.sub(r"^〔男〕", "", l)) > 150]
+    need(not long_, f"1行150字以内 {long_[:1]}")
+    cut = [l for l in body if not re.search(r"[。！？」』…）]$", l)]
+    need(not cut, f"1行＝1文（文の途中で行を切っていない） {cut[:3]}")
+    man = [l for l in body if "〔男〕" in l[1:]]
+    need(not man, f"〔男〕は行の頭だけ {man[:1]}")
+    need("〓" not in text, "外字の目印（〓）がない")
+    need("**" not in text and "#" not in text, "記号（** や #）がない")
+    if new and ep.get("total_min", 60) >= 110:
+        chars = len(re.sub(r"\s", "", text))
+        est = 0.00489 * chars + 0.0074 * len(body) + 6.3
+        need(105 <= est <= 125, f"長さの見込み {est:.0f}分（{chars}字）が2時間に合う（105〜125分）")
+
+    # --- 読みの確認 ---
+    if os.path.exists(f"{d}/yomi.md"):
+        sys.path.insert(0, os.path.dirname(__file__))
+        from neochi import yomi_checked
+        need(yomi_checked(d), "yomi_ok が今の台本の hash と同じ（全行の読み・アクセント・切れ目を見た）")
+    else:
+        ng.append("yomi.md がまだない（読みの確認ができていない）")
+
+    # --- 日付・時刻 ---
+    pub = ep.get("publish")
+    need(ep.get("publish_at", "").endswith("T20:00:00+09:00"), "本編は20:00公開")
+    if new and pub:
+        want = f"{dt.date.fromisoformat(pub) + dt.timedelta(days=3)} 20:00"
+        need(ep.get("short_at") == want, f"ショートは本編の3日後の20:00（{want}）")
+        need(int(ep.get("total_min", 0)) == 120, "total_min は120（2時間もの）")
+
+    # --- サムネ ---
+    need(bool(ep.get("series")), "シリーズ名がある（サムネの下の行）")
+    need(ep.get("thumb_size") == 88, "サムネの文字の大きさは全部の回で88")
+    need(bool(ep.get("thumb_catch")), "サムネのキャッチがある")
+    need(bool(ep.get("thumb_avoid")), "サムネで顔の場所（thumb_avoid）を書いた")
+    need(os.path.exists(f"{d}/thumb.jpg") or os.path.exists(f"{d}/thumb.png"), "サムネの絵がある")
+    if new:
+        arts = [f for f in os.listdir(d) if re.fullmatch(r"art\d+\.(jpg|png)", f)]
+        need(len(arts) == 18, f"場面の絵が18枚（今 {len(arts)}枚）")
+        ch = ep.get("art_chapters")
+        need(isinstance(ch, list) and len(ch) == 18, "art_chapters が18個（絵を替える場所）")
+    need(os.path.exists(f"{d}/thumb_ok"), "サムネとショートのサムネをボスに見せてOKをもらった（thumb_ok）")
+
+    # --- 説明・題 ---
+    for k in ("title", "intro", "hook", "question", "ending_line", "yt_title", "short_title", "tags"):
+        need(bool(ep.get(k)), f"episode.json に {k} がある")
+    for k in ("intro", "hook", "question", "ending_line", "yt_title", "short_title"):
+        v = ep.get(k) or ""
+        need(not re.search(r"(と|とも)(言われ|いわれ|伝えられ)|諸説", v) or k == "intro", f"{k} に言いよどみの言葉がない")
+    return ng, ok
+
+
+def main(d):
+    ng, ok = check(d)
+    for m in ok:
+        print("OK ", m)
+    for m in ng:
+        print("NG ", m)
+    print(f"\n{os.path.basename(d)}: OK {len(ok)} / NG {len(ng)}")
+    return 1 if ng else 0
+
+
+if __name__ == "__main__":
+    sys.exit(max(main(a) for a in sys.argv[1:]))
