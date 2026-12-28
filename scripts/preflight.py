@@ -87,7 +87,7 @@ def check(d):
         from neochi import yomi_checked
         need(yomi_checked(d), "yomi_ok が今の台本の hash と同じ（全行の読み・アクセント・切れ目を見た）")
         # 2026/12/29 目で見落とした読みまちがい（〇〇ない封筒＝ブウトウ、通って＝カヨッテ など）は、yomi.md のカナでも機械で止める
-        kana = re.sub(r"_", "", open(f"{d}/yomi.md").read()).replace("ツギハギ", "")   # 「つぎはぎ」は正しい読み
+        kana = re.sub(r"_", "", open(f"{d}/yomi.md").read()).replace("ツギハギ", "").replace("イマガワワ", "")   # 「つぎはぎ」「今川は」は正しい読み
         bad = [b for b in BAD_KANA if b in kana] if new else []
         need(not bad, f"yomi.md に、前に見つけた読みまちがいのカナがない {bad}")
     else:
