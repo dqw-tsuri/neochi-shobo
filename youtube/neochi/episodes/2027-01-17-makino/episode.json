@@ -1,0 +1,102 @@
+{
+ "kind": "original",
+ "series": "寝ながら聴ける偉人の生涯",
+ "title": "牧野富太郎、草花に一生をささげた人",
+ "publish": "2027-01-17",
+ "publish_time": "20:00",
+ "publish_at": "2027-01-17T20:00:00+09:00",
+ "short_at": "2027-01-20 20:00",
+ "total_min": 120,
+ "art_characters": "Tomitaro: a Japanese botanist of the Meiji to early Showa era; as a boy and young man he has short black hair; in middle age a neat dark mustache, bow tie, white shirt and plain suit or vest in the field, straw hat, a cylindrical green tin specimen case on a strap over his shoulder; in old age thin white hair and a white mustache, round glasses, kind cheerful eyes. Sue: his wife, a gentle hardworking Japanese woman of the Meiji era, simple kimono, hair in a low bun, warm smile. All clothing, buildings and tools are historical Meiji and early Showa Japan.",
+ "thumb_scene": "Old Tomitaro with white mustache and round glasses kneeling in a moonlit mountain meadow, gently holding a small wildflower in his fingers and looking at it with deep affection, his green specimen tin beside him",
+ "art_scenes": [
+  "A Meiji-era boy of about ten, Tomitaro, crouching in a green mountain forest looking closely at tiny wildflowers",
+  "Young Tomitaro in a room of an old merchant house full of drying plants hanging from strings and pressed between papers",
+  "Young Tomitaro arriving in a busy Meiji-era Tokyo street with a big bundle of plant specimens on his back",
+  "In an old university laboratory, young Tomitaro drawing a very detailed plant illustration with a fine brush and a magnifying glass",
+  "A young couple in a small rented house, Sue smiling, plants and papers piled everywhere around them",
+  "Night in a poor small house, Sue counting a few coins at a low table, children asleep under futons, Tomitaro drawing plants by a lamp",
+  "Middle-aged Tomitaro in bow tie and straw hat with his green specimen tin, climbing a mountain path full of flowers",
+  "Tomitaro in a sunny meadow teaching a group of students and townspeople, pointing at a small plant in his hand",
+  "Sue working hard at the counter of a small shop, serving customers with a smile",
+  "At home, Sue helping Tomitaro put on a formal black suit, both proud and a little shy",
+  "Sue ill in bed, Tomitaro sitting beside her holding her hand, a small pot of bamboo grass by the window",
+  "On a mountain slope, Tomitaro kneeling before a new kind of bamboo grass, tears in his eyes",
+  "Old Tomitaro with white mustache in a house garden full of many plants on a bright morning, watering them",
+  "Old Tomitaro writing at a desk buried under books and dried plant specimens, a huge manuscript beside him",
+  "A thick finished plant encyclopedia lying open on a desk, full of beautiful detailed plant drawings, warm lamp light",
+  "Very old Tomitaro looking at a dandelion through a magnifying glass in his garden, small grandchildren watching curiously",
+  "Night, very old Tomitaro sleeping peacefully in a room full of pressed plant specimens, moonlight through the window",
+  "Dawn, a quiet mountain meadow full of small wildflowers and bamboo grass, sparkling morning dew"
+ ],
+ "thumb_catch": "牧野富太郎、小学校中退から、植物学者へ",
+ "thumb_avoid": [
+  [
+   900,
+   140,
+   1100,
+   330
+  ]
+ ],
+ "thumb_size": 88,
+ "title_say": "牧野富太郎、草花に一生をささげた人",
+ "art_chapters": [
+  "^",
+  "富太郎の部屋は、だんだん、ふしぎ",
+  "東京は音の町でした。",
+  "富太郎は、絵を書くのが、とても上",
+  "そうして、ふたりは、小さな家で暮",
+  "それから、何年かたって、富太郎は",
+  "どんなに貧しくても、山へ行くとき",
+  "青い空の下に、人がたくさんあつま",
+  "すえさんは、わずかなお金をかりて",
+  "新しい家に",
+  "家の戸をあけると、しずかでした。",
+  "ある朝、窓のそばで、かさ、と音が",
+  "春になって、富太郎は、その笹を庭",
+  "富太郎には、やり残した約束があり",
+  "そして、昭和十五年の秋。",
+  "「おじいちゃん、なにしてるの。」",
+  "冬の夜でした。",
+  "朝の山の野原"
+ ],
+ "art_extra": [
+  [
+   1,
+   "目をとじると、土のにおいがしまし"
+  ],
+  [
+   13,
+   "東京へもどると、大泉の庭は、草で"
+  ],
+  [
+   18,
+   "いつのまにか、富太郎は、森の中に"
+  ]
+ ],
+ "image_prompt": "Old Tomitaro with white mustache and round glasses kneeling in a moonlit mountain meadow, gently holding a small wildflower in his fingers and looking at it with deep affection, his green specimen tin beside him",
+ "intro": "小学校を二年でやめた、ひとりぼっちの男の子が、日本じゅうの草や木に名前をおくる植物学者になりました。牧野富太郎。どんなに貧しくても、三十回引っこしても、草を見つめつづけた人です。そのとなりには、いつも、ころころと笑う妻のすえさんがいました。さいごに富太郎が、新しい笹につけた名前とは。草花と、ひとつの夫婦の、九十四年の物語です。※史実をもとに、会話や場面には創作をまじえています。",
+ "hook": "貧しい暮らしを、笑ってささえてくれた妻に、その人は、一本の笹の名前をおくりました。",
+ "question": "あなたの名前は、だれが、どんなねがいをこめて、つけてくれましたか？",
+ "ending_line": "あしたの帰り道、あなたの足もとでも、だれかが小さく咲いています。",
+ "yt_title": "【寝ながら聴く2時間】小学校を二年でやめた男が、亡き妻に贈った笹の名前。牧野富太郎の生涯｜偉人の生涯｜睡眠導入・朗読｜寝落ち書房",
+ "short_title": "貧しさを笑ってくれた妻が亡くなった。植物学者は、新種の笹に妻の名をつけた #牧野富太郎 #泣ける話 #寝落ち書房",
+ "tags": [
+  "寝ながら聴く",
+  "睡眠導入",
+  "朗読",
+  "睡眠朗読",
+  "寝落ち",
+  "牧野富太郎",
+  "スエコザサ",
+  "偉人の生涯",
+  "歴史",
+  "植物",
+  "夫婦の話",
+  "泣ける話",
+  "感動する話",
+  "睡眠用",
+  "波の音",
+  "寝落ち書房"
+ ]
+}

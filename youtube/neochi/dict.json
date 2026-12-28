@@ -1038,5 +1038,35 @@
   "surface": "おうい",
   "pronunciation": "オオイ",
   "accent_type": 1
+ },
+ {
+  "surface": "すえさん",
+  "pronunciation": "スエサン",
+  "accent_type": 1
+ },
+ {
+  "surface": "スエコザサ",
+  "pronunciation": "スエコザサ",
+  "accent_type": 3
+ },
+ {
+  "surface": "佐川",
+  "pronunciation": "サカワ",
+  "accent_type": 0
+ },
+ {
+  "surface": "胴乱",
+  "pronunciation": "ドウラン",
+  "accent_type": 1
+ },
+ {
+  "surface": "大泉",
+  "pronunciation": "オオイズミ",
+  "accent_type": 3
+ },
+ {
+  "surface": "池長孟",
+  "pronunciation": "イケナガハジメ",
+  "accent_type": 5
  }
 ]
