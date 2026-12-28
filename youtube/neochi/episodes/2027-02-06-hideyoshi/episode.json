@@ -30,5 +30,13 @@
   "A quiet night in a castle room, old Hideyoshi lying in soft bedding with a peaceful face, Nene sitting beside him, a pair of old straw sandals placed near the open sliding door, the full moon outside"
  ],
  "thumb_catch": "豊臣秀吉、草履とりから、天下人へ",
- "thumb_size": 88
+ "thumb_size": 88,
+ "thumb_avoid": [
+  [
+   915,
+   180,
+   1045,
+   355
+  ]
+ ]
 }
