@@ -1,0 +1,114 @@
+{
+ "kind": "original",
+ "series": "寝ながら聴ける戦国の生涯",
+ "title": "徳川家康、人質の少年が天下をとるまで",
+ "publish": "2027-02-10",
+ "publish_time": "20:00",
+ "publish_at": "2027-02-10T20:00:00+09:00",
+ "short_at": "2027-02-13 20:00",
+ "total_min": 120,
+ "art_characters": "Ieyasu: the main character, a Japanese man of the Sengoku period with a round calm face, thick eyebrows, big ears and patient gentle eyes; as a boy he has a small black topknot and a plain light blue kimono; as a young man a black topknot, slim body and a dark green samurai robe; in middle age he is a little stout with a black mustache and the same dark green robe; when old he is stout with a white topknot, a short white beard and a deep brown and dark gold robe. Hideyoshi: a small slim man with a cheerful lively face, gray topknot, thin gray beard and a gold and deep red robe. Nobunaga: a tall sharp-faced samurai lord with a black topknot, thin mustache and a dark red cloak. Nene: an old Buddhist nun with a kind round face, a plain white head covering and a gray robe. All clothing, buildings and tools are historical 16th-century Japan. Lights are only paper lanterns, open oil dishes and candles, never glass lamps. No modern machines, no ribbons, no western furniture. Plain cloth and banners with no crests or symbols. No blood, no fighting shown.",
+ "thumb_scene": "Old Ieyasu in a deep brown and dark gold robe standing on a high castle balcony at night with a calm gentle smile, and beside him, holding his hand, the small boy he once was in a plain light blue kimono looking up at the same full moon, warm paper lantern light on both faces, the endless lights of a great town far below",
+ "art_scenes": [
+  "Cold dawn at a castle gate, Ieyasu as a small boy of six holding a tiny cloth bundle and looking back at his family's castle as he leaves with a few quiet retainers",
+  "Night on a small wooden boat on a dark calm sea, the small boy Ieyasu sitting wrapped in a blanket, looking at the stars, an old retainer beside him",
+  "A quiet temple room in the evening, the boy Ieyasu studying at a low desk with an old kind monk, a snow-covered garden outside the open door",
+  "Spring riverbank, the boy Ieyasu sitting alone on the grass with a small bird resting on his hand, a snow-capped Mount Fuji far away",
+  "Dawn, young Ieyasu of about nineteen in a dark green robe standing in front of the old castle of his childhood, elderly retainers kneeling around him with tears of joy",
+  "A bright castle hall, young Ieyasu and Nobunaga sitting face to face and sharing a cup as a promise of friendship, soft daylight through paper doors",
+  "A snowy evening, young Ieyasu riding a tired horse alone along a white road toward a castle whose gate is wide open with bright bonfires on both sides",
+  "Night in a castle room, Ieyasu sitting alone with his head down in front of a single candle, thinking deeply after a great failure, snow falling outside the open door",
+  "Morning in a rice field, Ieyasu in middle age standing barefoot among smiling farmers and holding a young rice plant, mountains behind",
+  "A dark mountain path in heavy forest at night, middle-aged Ieyasu and a few loyal companions walking quietly in a line with one paper lantern",
+  "Dawn on a misty beach, Ieyasu and his companions safely reaching the sea and seeing a small boat waiting for them, relief on their faces",
+  "Night in a simple guest room, Hideyoshi secretly visiting Ieyasu, both laughing and sharing sake by a paper lantern",
+  "A wide empty marshland with reeds and a small fishing village at sunset, Ieyasu standing on a low hill and looking calmly at the land where a great city will rise",
+  "Many workers digging canals and carrying earth beside a wide bay, wooden bridges and new houses rising, Ieyasu watching with a rolled plan under his arm",
+  "Early morning in a wide valley filled with thick white fog, old Ieyasu sitting quietly on a folding stool in front of a plain curtain and waiting, lanterns glowing softly in the mist",
+  "A solemn grand hall, old Ieyasu in formal black court robes and a tall black court cap sitting with dignity, rows of lords bowing in front of him",
+  "Autumn in a peaceful temple garden, old Ieyasu and the nun Nene sitting side by side on the veranda with cups of tea, red maple leaves falling on a pond",
+  "Night, very old Ieyasu sitting on a veranda with his little grandchildren leaning on him, all looking at a full moon above a quiet sleeping town and Mount Fuji far away"
+ ],
+ "thumb_catch": "徳川家康、人質の少年が、天下をとるまで",
+ "thumb_size": 88,
+ "thumb_avoid": [
+  [
+   870,
+   220,
+   975,
+   328
+  ],
+  [
+   1028,
+   372,
+   1135,
+   460
+  ]
+ ],
+ "title_say": "徳川家康、人質の少年が天下をとるまで",
+ "image_prompt": "Old Ieyasu in a deep brown and dark gold robe standing on a high castle balcony at night with a calm gentle smile, and beside him, holding his hand, the small boy he once was in a plain light blue kimono looking up at the same full moon, warm paper lantern light on both faces, the endless lights of a great town far below",
+ "art_chapters": [
+  "^",
+  "夜の海は、まっ黒でした",
+  "冬の夕暮れでした",
+  "駿府の春は、早くきます",
+  "東の空が、ももいろに",
+  "それから、二年。",
+  "雪のまじる、夕暮れでした",
+  "家康は、せまい部屋で",
+  "五月の、よく晴れた朝",
+  "夜の森は、まっ暗でした",
+  "朝霧のむこうに、海が",
+  "秋の夜でした。",
+  "夕暮れの、江戸に着きました",
+  "つぎの日から、町づくりが",
+  "谷は、深い霧に",
+  "広い広間に、大名たちが",
+  "池のほとりのもみじが",
+  "そして夕方になると、かわいい孫"
+ ],
+ "art_extra": [
+  [
+   8,
+   "伏見のお城で、家康は、ひとりの家来"
+  ],
+  [
+   14,
+   "まんなかの川に、新しい橋が"
+  ],
+  [
+   1,
+   "縁側に、だれかがすわっています"
+  ],
+  [
+   18,
+   "月の光の中で、おじいさんと"
+  ]
+ ],
+ "intro": "六つの朝、水色の着物をきて、人質にだされた男の子がいました。のちの徳川家康です。泣きたくなったら、お月さまを見て、とおまで数えなさい。別れの夜に、お母さんが教えてくれたことばを、その子は、七十年ものあいだ、だれにも言わずに守りつづけます。二百六十年つづく、いくさのない世をつくった人が、さいごの夜に、やっと流した涙とは。※史実をもとに、会話や場面には創作をまじえています。",
+ "hook": "泣きたくなったら、お月さまを見て、とおまで数えるの。そのあいだに、お月さまが、涙をあずかってくれるから。",
+ "question": "あなたが、だれにも見せずに、がまんした涙は、いま、どこにありますか？",
+ "ending_line": "あずけた涙は、いつか、かえしてもらっていいんです。それまでは、お月さまが、ちゃんと、みていてくれます。",
+ "yt_title": "【寝ながら聴く2時間】泣きたくなったら月を見て十まで数えなさい。人質の少年が守った母の言葉。徳川家康の生涯｜戦国の生涯｜睡眠導入・朗読｜寝落ち書房",
+ "short_title": "「もう泣いていいんだよ」七十年がまんした男が、最後の夜に会った人 #徳川家康 #泣ける話 #寝落ち書房",
+ "tags": [
+  "寝ながら聴く",
+  "睡眠導入",
+  "朗読",
+  "睡眠朗読",
+  "寝落ち",
+  "徳川家康",
+  "竹千代",
+  "織田信長",
+  "豊臣秀吉",
+  "戦国時代",
+  "歴史",
+  "戦国の生涯",
+  "母と子",
+  "泣ける話",
+  "感動する話",
+  "睡眠用",
+  "波の音",
+  "寝落ち書房"
+ ]
+}
