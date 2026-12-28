@@ -423,20 +423,24 @@ NOISY = []    # ジジッという雑音が出ていそうな行（2026/12/5 ボ
 
 
 def vowel_spans(q):
-    """audio_query から、母音（声が出ている所）の真ん中あたりの時間（秒）を出す。"""
+    """audio_query から、母音（声が出ている所）の真ん中あたりの時間（秒）を出す。
+    VOICEVOX は音の1つずつを 1/93.75 秒のコマに丸めて作るので、同じように丸めて足す
+    （丸めないと、長い行のうしろで時間がずれて、さ行などを雑音とまちがえる・2026/12/29）。"""
+    FR = 93.75
     sp = q.get("speedScale", 1.0) or 1.0
-    t = q.get("prePhonemeLength", 0.1) / sp
+    fr = lambda sec: int(sec * FR / sp + 0.5) if sec else 0
+    t = fr(q.get("prePhonemeLength", 0.1))
     out = []
     for p in q.get("accent_phrases") or []:
         for m in p["moras"]:
-            t += (m.get("consonant_length") or 0) / sp
-            v = (m.get("vowel_length") or 0) / sp
-            if m.get("vowel") not in ("A", "I", "U", "E", "O", "cl", "pau") and v > 0.06:
-                out.append((t + v * 0.2, t + v * 0.8))
+            t += fr(m.get("consonant_length") or 0)
+            v = fr(m.get("vowel_length") or 0)
+            if m.get("vowel") not in ("A", "I", "U", "E", "O", "cl", "pau") and v / FR > 0.06:
+                out.append(((t + v * 0.25) / FR, (t + v * 0.7) / FR))
             t += v
         pm = p.get("pause_mora")
         if pm:
-            t += ((pm.get("vowel_length") or 0) / sp) * q.get("pauseLengthScale", 1.0)
+            t += fr((pm.get("vowel_length") or 0) * q.get("pauseLengthScale", 1.0))
     return out
 
 

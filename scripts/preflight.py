@@ -69,8 +69,9 @@ def check(d):
     need("**" not in text and "#" not in text, "記号（** や #）がない")
     if new and ep.get("total_min", 60) >= 110:
         chars = len(re.sub(r"\s", "", text))
-        est = 0.00489 * chars + 0.0074 * len(body) + 6.3
-        need(105 <= est <= 125, f"長さの見込み {est:.0f}分（{chars}字）が2時間に合う（105〜125分）")
+        # 2026/12/29 1/5の回の実測（ノーマルの声・19,459字・833行＝朗読92分24秒）で合わせ直した。前の式はささやきの声の速さで、10分も長く出ていた
+        est = 0.00436 * chars + 0.0083 * len(body) + 5.7
+        need(110 <= est <= 125, f"長さの見込み {est:.0f}分（{chars}字）が2時間に合う（110〜125分）")
 
     # --- 読みの確認 ---
     if os.path.exists(f"{d}/yomi.md"):
