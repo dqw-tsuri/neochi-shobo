@@ -971,7 +971,7 @@
  },
  {
   "surface": "応為",
-  "pronunciation": "オウイ",
+  "pronunciation": "オオイ",
   "accent_type": 1
  },
  {
@@ -1032,6 +1032,11 @@
  {
   "surface": "櫓",
   "pronunciation": "ロ",
+  "accent_type": 1
+ },
+ {
+  "surface": "おうい",
+  "pronunciation": "オオイ",
   "accent_type": 1
  }
 ]

@@ -1111,7 +1111,7 @@ def art_marks(ep, body):
     want = [(i + 1, c) for i, c in enumerate(ep["art_chapters"])] + [(int(n), c) for n, c in ep.get("art_extra", [])]
     out = []
     for n, c in want:
-        hit = [i for i, l in enumerate(body) if l and parse_line(l)[2].startswith(c)]
+        hit = [0] if c == "^" else [i for i, l in enumerate(body) if l and parse_line(l)[2].startswith(c)]   # "^"＝台本の1行目
         if len(hit) != 1:
             raise SystemExit(f"絵{n}を替える言葉が台本に{len(hit)}か所: {c}")
         out.append((n, hit[0]))
