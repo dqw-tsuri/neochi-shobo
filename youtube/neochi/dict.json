@@ -1133,5 +1133,20 @@
   "surface": "天板",
   "pronunciation": "テンパン",
   "accent_type": 0
+ },
+ {
+  "surface": "トア",
+  "pronunciation": "トア",
+  "accent_type": 1
+ },
+ {
+  "surface": "勇大",
+  "pronunciation": "ユウダイ",
+  "accent_type": 1
+ },
+ {
+  "surface": "歩美",
+  "pronunciation": "アユミ",
+  "accent_type": 1
  }
 ]

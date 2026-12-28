@@ -1,0 +1,110 @@
+{
+ "kind": "original",
+ "series": "お母さんの、きもち",
+ "total_min": 120,
+ "art_style": "Soft watercolor picture-book illustration, bright and warm pastel palette: soft sunlight, cream, peach, pale pink and light sky blue, gentle and heartwarming mood like a family photo album, rounded friendly faces, simple composition with one main moment. No text, no letters, no numbers, no logo, no watermark.",
+ "thumb_space": "Keep the upper-left area simple and free of people and details, a soft plain warm wash slightly deeper in tone (like a soft golden-brown or dusky rose glow), so light gold title text can be read on it.",
+ "thumb_size": 88,
+ "title": "あなたに会いたくて",
+ "publish": "2027-01-29",
+ "publish_time": "20:00",
+ "publish_at": "2027-01-29T20:00:00+09:00",
+ "short_at": "2027-02-01 20:00",
+ "art_characters": "The same Japanese family in every image. Ayumi (the mother): kind round face, soft brown shoulder-length hair, gentle eyes. Yudai (the father): tall, short black hair, warm big smile, one year older than Ayumi. Toa (the daughter): bright eyes, a small mole under her left eye. In this story Ayumi ages from 32 to 47 and Yudai from 33 to 48; Toa from newborn to 12 (short bob hair as a child).",
+ "thumb_scene": "Ayumi at 35 sitting by a bright sunny window holding newborn baby Toa wrapped in a cream blanket, tears of joy and a big soft smile, Yudai leaning beside her laughing with happy tears, warm morning light and pale curtains",
+ "art_scenes": [
+  "A small simple wedding under cherry blossoms, Ayumi (32) in a white dress and Yudai (33) in a gray suit laughing, petals in the air",
+  "Evening in their small first apartment, the young couple eating curry at a tiny table and laughing",
+  "Ayumi alone sitting by a rainy window holding a tiny white baby sock she knitted, quiet sad face",
+  "A quiet clinic waiting room, Ayumi and Yudai sitting side by side holding hands tightly",
+  "Night on the apartment balcony, Yudai gently hugging crying Ayumi under soft city lights",
+  "Morning kitchen, Ayumi (35) turning to Yudai with tears and both hands over her mouth, Yudai dropping his coffee cup in surprise and joy",
+  "Autumn park, pregnant Ayumi on a bench, Yudai kneeling and putting his ear to her belly, golden leaves",
+  "Hospital room, Ayumi in bed holding newborn Toa, Yudai crying with joy holding her hand",
+  "3 a.m., tired Ayumi rocking crying baby Toa by the window, a small night lamp, the moon outside",
+  "Sunny living room, baby Toa taking her very first steps toward Ayumi's open arms, Yudai cheering on the floor",
+  "Night, Ayumi sitting by little Toa (3) sick in bed, putting a cool towel on her forehead",
+  "Kindergarten gate in spring, little Toa (4) in a yellow hat crying and holding Ayumi's skirt, a smiling teacher",
+  "Toa (5) proudly handing Ayumi a crayon drawing of the three of them holding hands, Ayumi deeply moved",
+  "Elementary school entrance day, Toa (6) with a big red school backpack under cherry blossoms, Ayumi and Yudai behind her smiling",
+  "Early morning kitchen, Ayumi and Toa (7) making rice balls together, Toa's hands covered in rice, both laughing",
+  "Sunset on a riverbank, Toa (9) crying after a fight with a friend, Ayumi sitting next to her and listening",
+  "School sports day, Toa (10) running hard in a race, Ayumi jumping and cheering, Yudai filming with a camera",
+  "Elementary graduation under cherry blossoms, Toa (12) handing Ayumi a plain envelope letter, Ayumi crying and smiling"
+ ],
+ "thumb_catch": "生まれて、きてくれて、ありがとう",
+ "thumb_avoid": [
+  [
+   686,
+   139,
+   855,
+   323
+  ],
+  [
+   875,
+   224,
+   1009,
+   378
+  ]
+ ],
+ "thumb_light": true,
+ "title_say": "あなたに会いたくて",
+ "image_prompt": "Ayumi at 35 sitting by a bright sunny window holding newborn baby Toa wrapped in a cream blanket, tears of joy and a big soft smile, Yudai leaning beside her laughing with happy tears, warm morning light and pale curtains",
+ "intro": "台所の引き出しの奥に、ふきんにかくれた黄色いノートがありました。はじめのページには「まだ会えない、あなたへ」。なかなか来てくれない赤ちゃんを、ふたりで待った三年間。夜中の三時のまどべ、はじめの一歩、クレヨンの似顔絵、そして小学校の卒業式。ひとりのお母さんが、娘の永亜（とあ）に語りかける、十五年ぶんのないしょ話です。",
+ "hook": "お母さんは、台所の引き出しに、一冊のノートを、かくしていました。はじめのページには、まだ会えない、あなたへ、と書いてあります。",
+ "question": "あなたの名前には、だれの、どんな願いが、こめられているでしょうか？",
+ "ending_line": "とん、とん。小さなころの、あの手のぬくもりが、今夜も、あなたのせなかに、のこっていますように。",
+ "yt_title": "【寝ながら聴く2時間】まだ会えない、あなたへ。お母さんが引き出しにかくしていた、黄色いノート｜お母さんの、きもち｜睡眠導入・泣ける朗読｜寝落ち書房",
+ "short_title": "お母さんが引き出しにかくしていたノートの、はじめの一行 #泣ける話 #お母さん #寝落ち書房",
+ "tags": [
+  "寝ながら聴く",
+  "睡眠導入",
+  "朗読",
+  "睡眠朗読",
+  "寝落ち",
+  "お母さん",
+  "母と娘",
+  "家族の話",
+  "子育て",
+  "泣ける話",
+  "感動する話",
+  "心があたたまる話",
+  "睡眠用",
+  "波の音",
+  "寝落ち書房"
+ ],
+ "art_chapters": [
+  "^",
+  "ふたりが暮らしはじめたのは",
+  "結婚して、二年めの",
+  "病院の待合室は",
+  "その夜、お母さんはベランダに",
+  "日曜日の朝でした",
+  "十月のよく晴れた",
+  "まどの外がうす青く",
+  "夜中の三時。",
+  "そして、一歳になって",
+  "夜になりました。",
+  "四歳の春に",
+  "そのとき、すうっと、ふすまが",
+  "小学校の入学式も",
+  "七歳の遠足",
+  "川の土手まで来たとき",
+  "十歳の運動会",
+  "式がおわって、外に出ると"
+ ],
+ "art_extra": [
+  [
+   2,
+   "それから、ふたりは、すこしだけ"
+  ],
+  [
+   13,
+   "八歳のクリスマス"
+  ],
+  [
+   15,
+   "十一歳になったころから"
+  ]
+ ]
+}
