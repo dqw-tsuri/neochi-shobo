@@ -326,7 +326,7 @@ def smooth_pitch(q, text="", inton=0.90):
     """雑音の元になる「急な上がり」をならす。音は聞けないので、高さの数字で決める:
     ・となりの音より JUMP_UP 以上は上げない ・のばす音（ー・長い母音）は前より上げない
     ・行の最後の音は前より END_UP（問いかけは ASK_UP）までしか上げない"""
-    prev, worst, n = None, 0.0, 0
+    prev, worst, n, pv = None, 0.0, 0, None
     ph = q.get("accent_phrases") or []
     for j, p in enumerate(ph):
         ms = p["moras"]
@@ -339,13 +339,15 @@ def smooth_pitch(q, text="", inton=0.90):
                 last = j == len(ph) - 1 and i == len(ms) - 1
                 k = 0.90 / max(inton, 0.5)   # 抑揚を強くするとVOICEVOXが上がりを広げるので、その分だけ先にせまくする
                 lim = JUMP_UP * k
-                if m["text"] == "ー" or (m.get("vowel_length") or 0) > 0.22:
+                # のばす音＝「ー」か、子音なしで前と同じ母音（ナア・ニイ のア・イ）。ここで上がるとジジッと鳴る（なーにーの「にー」）
+                if m["text"] == "ー" or (not m.get("consonant") and m.get("vowel") == pv) or (m.get("vowel_length") or 0) > 0.22:
                     lim = 0.0
                 if last:
                     lim = min(lim, (ASK_UP if p.get("is_interrogative") else END_UP) * k)
                 if up > lim:
                     m["pitch"] = prev + lim; n += 1
             prev = m["pitch"]
+            pv = m.get("vowel")
     if n:
         SMOOTHED.append(f"{text}（{n}か所・いちばん大きい上がり {worst:.2f}）")
     return q
