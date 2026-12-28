@@ -1370,6 +1370,8 @@ def step_compile(d, release=True):
     ng, _ = preflight.check(d)
     if ng:
         raise SystemExit("決まりを守れていないので作らない:\n" + "\n".join(ng))
+    if not os.path.exists(f"{d}/yomi_ok") or open(f"{d}/yomi_ok").read().strip() != compile_hash(ep):
+        log("  まとめ版: 読みの確認（yomi_ok）を待っている"); return False
     slug, title = os.path.basename(d), ep["title"]
     out = f"build/{slug}"
     os.makedirs(out, exist_ok=True)
@@ -1510,10 +1512,29 @@ def auto():
         open(os.environ["GITHUB_OUTPUT"], "a").write(f"more={'true' if more else 'false'}\n")
 
 
+def compile_lines(ep):
+    o, e = frame_lines(ep)
+    return [l for l in o + (ep.get("bridges") or []) + e if l]
+
+
+def compile_hash(ep):
+    import hashlib
+    ls = compile_lines(ep); body = "".join(ls)
+    used = [w for w in json.load(open(DICT)) if w["surface"] in body]
+    return hashlib.sha1((PROC + body + json.dumps(used, ensure_ascii=False, sort_keys=True)).encode()).hexdigest()[:12]
+
+
 def yomi():
     """読みのチェック表だけを作る（組み立て中でも待たずに動く。yomi.yml・2026/12/29）。"""
     for name in sorted(os.listdir(ROOT)):
         d = f"{ROOT}/{name}"
+        if os.path.exists(f"{d}/episode.json") and json.load(open(f"{d}/episode.json")).get("kind") == "compile":
+            ep = json.load(open(f"{d}/episode.json")); h = compile_hash(ep)
+            if not os.path.exists(f"{d}/done.json") and not (os.path.exists(f"{d}/yomi.md") and f"hash: {h}" in open(f"{d}/yomi.md").read()):
+                log("== まとめ版の読みの表:", name, vv_wait(), apply_dict())
+                open(f"{d}/yomi.md", "w").write(f"# 読みのチェック（{ep['title']}）\n\nhash: {h}\n\n" +
+                                                "".join(f"{i}. {l}\n   → {kana(l)}\n" for i, l in enumerate(compile_lines(ep), 1)))
+            continue
         if not (os.path.exists(f"{d}/episode.json") and os.path.exists(f"{d}/script.txt")) or os.path.exists(f"{d}/done.json"):
             continue
         y = f"{d}/yomi.md"
