@@ -1099,6 +1099,21 @@ def slideshow(imgs, audio, out, w, h, fade=2.0):
        "-movflags", "+faststart", out)
 
 
+def art_marks(ep, body):
+    """絵を替える場所。[(絵の番号, body の何番目か)] を話の順に返す。言葉が台本に1つだけない、順番が逆、なら止める。"""
+    want = [(i + 1, c) for i, c in enumerate(ep["art_chapters"])] + [(int(n), c) for n, c in ep.get("art_extra", [])]
+    out = []
+    for n, c in want:
+        hit = [i for i, l in enumerate(body) if l and parse_line(l)[2].startswith(c)]
+        if len(hit) != 1:
+            raise SystemExit(f"絵{n}を替える言葉が台本に{len(hit)}か所: {c}")
+        out.append((n, hit[0]))
+    main = [i for _, i in out[:len(ep["art_chapters"])]]
+    if main != sorted(set(main)):
+        raise SystemExit("絵の順番が話の順番と合っていない（art_chapters）")
+    return sorted(out, key=lambda x: x[1])
+
+
 def step_build(d, release=True):
     ep = json.load(open(f"{d}/episode.json"))
     if ep.get("publish", "") >= "2027-01-05":   # 2026/12/29 ボス「絶対忘れないプログラム」: 決まりを全部機械で確かめてから作る
@@ -1211,7 +1226,12 @@ def step_build(d, release=True):
         plan.append((narrator, t_body))
     start0 = t_body if narrator else 0
     ac = ep.get("art_chapters")  # 例 [1,4,7,10,14]＝絵1は1話から、絵2は4話から…（章の切れ目で絵を替える）
-    if ac and len(ac) == len(arts) and chapters and all(1 <= c < len(chapters) + 1 for c in ac):
+    if ac and len(ac) == len(arts) and all(isinstance(c, str) for c in ac):
+        # 2027年の回（見出しなし）: 台本の行の頭の言葉で絵を替える。art_extra＝同じ絵をもう一度使う場所 [[絵の番号, 行の頭の言葉]]（2026/12/29）
+        marks = art_marks(ep, body)
+        starts = [start0] + [t_body + body_off[i] / 2 / SR for _, i in marks[1:]]
+        plan += [(arts[n - 1], (starts[k + 1] if k + 1 < len(starts) else t_end) - starts[k]) for k, (n, _) in enumerate(marks)]
+    elif ac and len(ac) == len(arts) and chapters and all(1 <= c < len(chapters) + 1 for c in ac):
         # 1.5 のような小数＝その話の途中から（1つの話に絵を2枚使うとき・2026/12/5）
         def ch_at(c):
             i, f = int(c), c - int(c)

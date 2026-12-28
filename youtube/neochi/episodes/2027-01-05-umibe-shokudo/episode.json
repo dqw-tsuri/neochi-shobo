@@ -1,0 +1,118 @@
+{
+ "kind": "original",
+ "series": "人生の、やりなおし",
+ "title": "海辺の食堂を、つぐ人",
+ "publish": "2027-01-05",
+ "publish_time": "20:00",
+ "publish_at": "2027-01-05T20:00:00+09:00",
+ "short_at": "2027-01-08 20:00",
+ "total_min": 120,
+ "art_characters": "Kenji: a slim Japanese man in his mid-50s, short graying hair, thin silver glasses, gray cardigan over a white shirt (later a navy apron). Tomi: a small elderly Japanese woman in her late 70s, white hair in a neat bun, indigo apron, warm wrinkled smile. Shun: a young Japanese fisherman in his 20s, tanned, yellow rubber overalls, towel around his neck. The small seaside diner: an old one-story wooden building with a dark blue noren curtain (plain, no letters) and a warm paper lantern by the door.",
+ "thumb_scene": "Kenji in a navy apron stands behind the wooden counter of the small seaside diner at night, warm lantern light on his calm face, a steaming bowl of miso soup in front of him, through the window behind him the dark harbor with a few fishing boats and the moon on the sea",
+ "art_scenes": [
+  "Kenji alone at night in a big empty Tokyo office, putting his things into a small cardboard box at a cleared desk, city lights outside the window",
+  "Kenji sitting by the window of a late night train with the cardboard box on his lap, his reflection on the dark glass, small town lights passing",
+  "Early misty morning, Kenji with a small bag walking along a quiet harbor road of a small seaside town, fishing boats resting in the fog",
+  "Tomi sweeping the ground in front of the small seaside diner at dawn, Kenji stopping on the road and looking at the warm lantern",
+  "Inside the diner, Tomi serving Kenji a simple breakfast tray of grilled fish, rice and miso soup at the wooden counter, steam rising",
+  "Tomi sitting at a table rubbing her tired hands, telling Kenji quietly that the diner will close at the end of the month, both looking sad",
+  "Night, Kenji walking alone on a moonlit beach, waves softly shining, the tiny lantern of the diner far behind him",
+  "Morning, Kenji with rolled-up sleeves clumsily washing a pile of dishes in the diner's small kitchen, Tomi laughing beside him",
+  "Dawn at the harbor, Shun handing a wooden crate of fresh fish to Kenji and Tomi, boats and seagulls behind",
+  "In the kitchen, Tomi teaching Kenji how to make dashi broth in a big pot, warm steam filling the air",
+  "Night, Kenji sitting alone on the back steps of the diner with his head down after a hard day, a single bulb above him",
+  "Tomi handing Kenji a worn old recipe notebook at the counter under a warm lamp, his hands trembling",
+  "Stormy night, rain hitting the windows, Kenji and Tomi cooking by candlelight and a gas stove for wet fishermen sitting at the tables, Shun among them",
+  "The calm bright morning after the storm, everyone eating together at long tables outside the diner by the sea, smiling",
+  "Tomi giving Kenji the folded dark blue noren curtain with both hands, gentle evening light in the empty diner",
+  "Sunset at the seawall, Kenji talking on his phone with a soft smile, the orange sea behind him",
+  "Before dawn, Kenji alone hanging the dark blue noren at the diner door and lighting the paper lantern, the first light on the sea",
+  "The first morning bus stopping by the harbor, a woman around sixty with a small suitcase stepping off and looking toward the lit diner"
+ ],
+ "thumb_catch": "五十五歳、会社をやめて、海辺の食堂へ",
+ "thumb_avoid": [
+  [
+   960,
+   120,
+   1200,
+   320
+  ]
+ ],
+ "thumb_size": 88,
+ "title_say": "海辺の食堂をつぐ人",
+ "art_chapters": [
+  "三十二年つとめた会社を",
+  "帰りの電車は",
+  "荷物を置いて、健二さんは、町を",
+  "まだ暗いうちに健二さんは旅館",
+  "古い木のカウンターに",
+  "トミさんは、いすに腰をおろして",
+  "その晩、健二さんはひとりで浜辺",
+  "さいしょの仕事は皿洗い",
+  "まだ暗い港へ魚を",
+  "ある朝、トミさんが大きな鍋",
+  "その晩、健二さんは、店の裏",
+  "「これをね、さがしていたのよ",
+  "あらしが来たのは",
+  "だれが言いだしたのか",
+  "トミさんは、表に出て、紺色",
+  "その日の夕方、健二さんは、堤防",
+  "まだだれも起きていない",
+  "そのとき、坂の上から"
+ ],
+ "art_extra": [
+  [
+   10,
+   "次の日の昼さがり"
+  ],
+  [
+   8,
+   "それから、もうひとつ忘れられない朝"
+  ],
+  [
+   9,
+   "次の朝、まだ暗い海へ"
+  ],
+  [
+   5,
+   "思いがけないお客さん"
+  ],
+  [
+   12,
+   "クリスマスの前の晩"
+  ],
+  [
+   7,
+   "その夜、健二さんは、店の二階"
+  ],
+  [
+   8,
+   "それから、三日のあいだ"
+  ]
+ ],
+ "image_prompt": "Kenji in a navy apron stands behind the wooden counter of the small seaside diner at night, warm lantern light on his calm face, a steaming bowl of miso soup in front of him, through the window behind him the dark harbor with a few fishing boats and the moon on the sea",
+ "intro": "三十二年つとめた会社をやめた、五十五歳の健二さん。机の奥から出てきた一枚の写真をたよりに、父とたずねた海辺の町へ向かいます。そこで待っていたのは、もうすぐのれんをおろす小さな食堂と、四十五年前の一通の手紙でした。湯気の向こうで、人生がゆっくりと動きだすおはなしです。",
+ "hook": "会社をやめた夜、机の奥から出てきたのは、父と行った、海辺の食堂の写真でした。",
+ "question": "あなたにも、もう一度食べたい味が、ありますか。",
+ "ending_line": "あなたの帰る場所にも、あたたかな灯りが、ともっていますように。",
+ "yt_title": "【寝ながら聴く2時間】五十五歳、会社をやめた夜に。海辺の小さな食堂で、父の手紙に出会うまで｜人生の、やりなおし｜睡眠導入・朗読｜寝落ち書房",
+ "short_title": "三十二年つとめた会社をやめた夜。机の奥から出てきた、一枚の写真 #睡眠朗読 #泣ける話 #寝落ち書房",
+ "tags": [
+  "寝ながら聴く",
+  "睡眠導入",
+  "朗読",
+  "睡眠朗読",
+  "寝落ち",
+  "人生の、やりなおし",
+  "海辺の食堂",
+  "五十代",
+  "定年",
+  "泣ける話",
+  "家族の話",
+  "父の手紙",
+  "心があたたまる話",
+  "睡眠用",
+  "波の音",
+  "寝落ち書房"
+ ]
+}

@@ -76,6 +76,15 @@ def check(d):
         need(len(arts) == 18, f"場面の絵が18枚（今 {len(arts)}枚）")
         ch = ep.get("art_chapters")
         need(isinstance(ch, list) and len(ch) == 18, "art_chapters が18個（絵を替える場所）")
+        if isinstance(ch, list) and len(ch) == 18 and body:
+            sys.path.insert(0, os.path.dirname(__file__))
+            from neochi import art_marks
+            try:   # 2026/12/29 見出しがない台本でも、絵が話の場面と合うように（等分にしない）
+                need(all(isinstance(c, str) for c in ch), "art_chapters は台本の行の頭の言葉で書く（番号だと等分になる）")
+                m = art_marks(ep, body) if all(isinstance(c, str) for c in ch) else [(1, 0)]
+                need(m[0] == (1, 0), "最初の絵は台本の1行目から")
+            except SystemExit as e:
+                ng.append(str(e))
     need(os.path.exists(f"{d}/thumb_ok"), "サムネとショートのサムネをボスに見せてOKをもらった（thumb_ok）")
 
     # --- 説明・題 ---
