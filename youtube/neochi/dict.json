@@ -1068,5 +1068,25 @@
   "surface": "池長孟",
   "pronunciation": "イケナガハジメ",
   "accent_type": 5
+ },
+ {
+  "surface": "つゆくさ",
+  "pronunciation": "ツユクサ",
+  "accent_type": 2
+ },
+ {
+  "surface": "しろつめくさ",
+  "pronunciation": "シロツメクサ",
+  "accent_type": 4
+ },
+ {
+  "surface": "われもこう",
+  "pronunciation": "ワレモコウ",
+  "accent_type": 3
+ },
+ {
+  "surface": "へくそかずら",
+  "pronunciation": "ヘクソカズラ",
+  "accent_type": 4
  }
 ]
