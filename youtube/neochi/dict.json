@@ -1148,5 +1148,25 @@
   "surface": "歩美",
   "pronunciation": "アユミ",
   "accent_type": 1
+ },
+ {
+  "surface": "あんパン",
+  "pronunciation": "アンパン",
+  "accent_type": 3
+ },
+ {
+  "surface": "補助輪",
+  "pronunciation": "ホジョリン",
+  "accent_type": 2
+ },
+ {
+  "surface": "いないいないばあ",
+  "pronunciation": "イナイイナイバア",
+  "accent_type": 7
+ },
+ {
+  "surface": "はっくしょん",
+  "pronunciation": "ハックション",
+  "accent_type": 3
  }
 ]
