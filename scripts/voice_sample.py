@@ -5,10 +5,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 import neochi as N
 
 LINES = [
-    ("地", "その朝、病院の窓から、やわらかい光がさしこんでいました。"),
-    ("静", "小さな泣き声が、しずかな部屋に、ひろがりました。"),
+    ("静", "小さな泣き声が、部屋にひろがりました。"),
     ("嬉", "「生まれてきてくれて、ありがとう。」"),
-    ("地", "歩美は、何度も、何度も、その名前を呼びました。"),
+    ("地", "歩美は、何度もその名前を呼びました。"),
 ]
 # 場面ごとの読み方（C）。人が読むときのように、場面で速さ・高さ・抑揚・間を少しずつ変える
 TONE = {
@@ -31,11 +30,12 @@ def synth(text, sid, params):
     with wave.open(io.BytesIO(wav)) as w:
         return w.readframes(w.getnframes())
 
-def make(name, sid, tone):
+def make(name, sid, tone, sad=None):
     pcm = N.silence(0.4)
     for kind, text in LINES:
         p = TONE[kind] if tone else {}
-        pcm += synth(text, sid, p) + N.silence(p.get("gap", 0.5 + N.SENT_GAP))
+        use = sad if (sad and kind == "嬉") else sid   # D: 泣きながらの一言だけ「哀しみ」の声
+        pcm += synth(text, use, p) + N.silence(p.get("gap", 0.5 + N.SENT_GAP))
     N.write_wav(f"/tmp/{name}.wav", pcm)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"/tmp/{name}.wav", "-b:a", "160k", f"samples/{name}.mp3"], check=True)
 
@@ -46,4 +46,5 @@ os.makedirs("samples", exist_ok=True)
 make("A_今のささやき", st["ささやき"], False)
 make("B_ノーマル", st["ノーマル"], False)
 make("C_ノーマル＋場面の抑揚", st["ノーマル"], True)
+make("D_Cの泣きの一言だけ哀しみ", st["ノーマル"], True, sad=st["哀しみ"])
 print(open("samples/styles.txt").read())
