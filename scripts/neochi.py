@@ -599,7 +599,7 @@ def frame_lines(ep):
     title = ep.get("title_say") or ep["title"]  # 読み上げ用の題（記号で区切れて「です」が浮くときに使う・2026/12/5）
     hook = ep.get("hook") or re.findall(r".+?。", ep["intro"])[0]
     if is_original(ep):
-        opening = ["いらっしゃいませ、寝落ち書房です。", f"本日のお話は、寝落ち書房のオリジナル、「{title}」です。", hook]
+        opening = ["いらっしゃいませ、寝落ち書房です。", f"本日のお話は、寝落ち書房のオリジナル、{title}です。", hook]
         last = f"「{title}」、おしまいです。"
     else:
         opening = ["いらっしゃいませ、寝落ち書房です。", f"本日のお話は、{ep['author']}の「{title}」です。", hook]
