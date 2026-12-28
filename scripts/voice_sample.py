@@ -42,6 +42,7 @@ def synth(text, spk, sp, pi, it):
         return w.readframes(w.getnframes())
 
 N.vv_wait()
+N.apply_dict()   # 本番と同じ辞書を使う
 os.makedirs("samples", exist_ok=True)
 for f in os.listdir("samples"):
     os.remove(f"samples/{f}")
