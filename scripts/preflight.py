@@ -22,6 +22,20 @@ def check(d):
     ep = json.load(open(f"{d}/episode.json"))
     new = ep.get("publish", "") >= NEW_RULES_FROM
 
+    if ep.get("kind") == "compile":   # まとめ版（3話をつなぐ・ショートなし）
+        need(len(ep.get("parts", [])) == 3, "まとめ版は3話ぶん")
+        for p in ep.get("parts", []):
+            need(os.path.exists(f"{os.path.dirname(d.rstrip('/'))}/{p}/episode.json"), f"{p} の回がある")
+        need(ep.get("publish_at", "").endswith("T20:00:00+09:00"), "本編は20:00公開")
+        need(ep.get("thumb_size") == 88 and bool(ep.get("thumb_catch")) and bool(ep.get("thumb_avoid")), "サムネの大きさ88・キャッチ・顔の場所がある")
+        need(bool(ep.get("series")), "シリーズ名がある")
+        need(any(os.path.exists(f"{d}/thumb.{e}") for e in ("jpg", "png")), "サムネの絵がある")
+        need(os.path.exists(f"{d}/thumb_ok"), "サムネをボスに見せてOKをもらった（thumb_ok）")
+        for k in ("title", "intro", "hook", "question", "ending_line", "yt_title", "tags"):
+            need(bool(ep.get(k)), f"episode.json に {k} がある")
+        need(len(ep.get("yt_title", "")) <= 100, "YouTubeの題名は100字以内")
+        return ng, ok
+
     # --- 台本 ---
     sp = f"{d}/script.txt"
     need(os.path.exists(sp), "script.txt がある")
@@ -102,6 +116,7 @@ def check(d):
     for k in ("intro", "hook", "question", "ending_line", "yt_title", "short_title"):
         v = ep.get(k) or ""
         need(not re.search(r"(と|とも)(言われ|いわれ|伝えられ)|諸説", v) or k == "intro", f"{k} に言いよどみの言葉がない")
+    need(len(ep.get("yt_title", "")) <= 100 and len(ep.get("short_title", "")) <= 100, "YouTubeの題名は100字以内")
     return ng, ok
 
 

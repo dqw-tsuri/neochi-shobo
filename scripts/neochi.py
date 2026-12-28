@@ -590,7 +590,7 @@ def yomi_checked(d):
 
 
 def is_original(ep):
-    return ep.get("kind") == "original"
+    return ep.get("kind") in ("original", "compile")
 
 
 def author_label(ep):
@@ -1353,6 +1353,87 @@ def step_build(d, release=True):
     log("できた:", done)
 
 
+def step_compile(d, release=True):
+    """まとめ版（約6時間・2026/12/28 ボス）: 3話の本編から、各話のオープニングとエンディングと途中の海を抜いて、1本につなぐ。
+    episode.json: kind "compile"・parts（回のフォルダ名3つ）・bridges（話と話のあいだの一言。省略可）。
+    3話の動画（リリースの main.mp4）ができていないうちは待つ。"""
+    import preflight
+    ep = json.load(open(f"{d}/episode.json"))
+    parts = ep["parts"]
+    wait = [p for p in parts if not os.path.exists(f"{ROOT}/{p}/done.json")]
+    if wait:
+        log("  まとめ版: まだできていない話を待っている", wait); return False
+    ng, _ = preflight.check(d)
+    if ng:
+        raise SystemExit("決まりを守れていないので作らない:\n" + "\n".join(ng))
+    slug, title = os.path.basename(d), ep["title"]
+    out = f"build/{slug}"
+    os.makedirs(out, exist_ok=True)
+    opening, ending = frame_lines(ep)
+    log("VOICEVOX:", vv_wait(), "/ 辞書", apply_dict(), "語")
+    bridges = ep.get("bridges") or [None] * (len(parts) - 1)
+    voice = lambda name, lines: (write_wav(f"{out}/{name}_raw.wav", synth_all(lines) + silence(2.5)),
+                                 loudnorm(f"{out}/{name}_raw.wav", f"{out}/{name}.wav", -20))
+    narrator = next(f"{ASSETS}/narrator.{e}" for e in ("png", "jpg") if os.path.exists(f"{ASSETS}/narrator.{e}"))
+    sea = next(f for f in (f"{ASSETS}/sea_owner.png", f"{ASSETS}/sea_owner.jpg", f"{ASSETS}/sea.png") if os.path.exists(f))
+    dur = lambda f: float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f],
+                                         capture_output=True, text=True, check=True).stdout)
+    segs, chapters, t = [], [], 0.0
+    def add(f, name=None):
+        nonlocal t
+        if name:
+            chapters.append((t, name))
+        segs.append(f); t += dur(f)
+    voice("open", opening); slideshow([narrator], f"{out}/open.wav", f"{out}/open.mp4", 1920, 1080)
+    add(f"{out}/open.mp4", "オープニング")
+    for i, p in enumerate(parts):
+        up = open(f"{ROOT}/{p}/upload.md").read()
+        sec = lambda s: sum(int(x) * 60 ** k for k, x in enumerate(reversed(s.split(":"))))
+        a = sec(re.search(r"^([\d:]+) 本編「", up, re.M)[1]); b = sec(re.search(r"^([\d:]+) エンディング$", up, re.M)[1])
+        os.makedirs(f"{out}/p{i}", exist_ok=True)
+        sh("gh", "release", "download", f"neochi-{p}", "-p", "main.mp4", "-D", f"{out}/p{i}", "--clobber")
+        L = b - a   # 本文の前とうしろに2秒ずつ間があるので、秒の切り捨てでも声は切れない
+        sh("ffmpeg", "-loglevel", "error", "-y", "-ss", str(a), "-i", f"{out}/p{i}/main.mp4", "-t", str(L),
+           "-vf", f"fps=2,fade=t=in:st=0:d=2,fade=t=out:st={L - 2}:d=2,format=yuv420p", "-af", f"afade=t=in:d=0.3,afade=t=out:st={L - 0.5}:d=0.5",
+           "-r", "2", "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-crf", "26", "-video_track_timescale", "90000",
+           "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", f"{out}/body{i}.mp4")
+        os.remove(f"{out}/p{i}/main.mp4")
+        add(f"{out}/body{i}.mp4", json.load(open(f"{ROOT}/{p}/episode.json"))["title"])
+        if i < len(parts) - 1 and bridges[i]:
+            voice(f"br{i}", [bridges[i]]); slideshow([narrator], f"{out}/br{i}.wav", f"{out}/br{i}.mp4", 1920, 1080)
+            add(f"{out}/br{i}.mp4")
+    voice("end", ending); slideshow([narrator], f"{out}/end.wav", f"{out}/end.mp4", 1920, 1080)
+    add(f"{out}/end.mp4", "エンディング")
+    narr_sec = t
+    make_wave(f"{out}/wave_raw.wav", MIN_WAVE_SEC + 1, seed=sum(map(ord, slug)) % 1000)
+    loudnorm(f"{out}/wave_raw.wav", f"{out}/wave.wav", -32)
+    sea_video(sea, f"{out}/wave.wav", f"{out}/sea.mp4", 1920, 1080)
+    add(f"{out}/sea.mp4", "波の音")
+    concat(segs, f"{out}/main.mp4")
+    total = dur(f"{out}/main.mp4")
+    if abs(total - t) > 5:
+        raise SystemExit(f"つないだ長さが合わない（{total:.0f}秒／{t:.0f}秒）")
+    length = f"約{round(total / 3600)}時間"
+    thumb = owner_file(d, "thumb")
+    thumbnail(thumb, f"{out}/thumbnail.png", ep["thumb_catch"], ep["series"], avoid=ep.get("thumb_avoid"), strict=True, fixed=ep.get("thumb_size"))
+    chap = ["▼チャプター"] + [f"{hms(s)} {n}" for s, n in chapters]
+    lines = [l for p in parts for l in read_script(f"{ROOT}/{p}")]
+    desc = "\n".join([ep["intro"], "", "目を閉じて、そのまま眠ってしまっても大丈夫です。朗読のあとは、波の音がしばらくつづきます。", ""] + chap +
+                     ["", "作：寝落ち書房（オリジナル作品）", f"音声：{credit_names(lines)}", "", "#朗読 #睡眠導入 #寝る前のおはなし"])
+    open(f"{d}/upload.md", "w").write(f"# まとめ版（{ep['publish_at']} に公開予約・ショートなし）\n\n## タイトル\n\n{ep['yt_title']}\n\n## 説明\n\n```\n{desc}\n```\n\n"
+                                      f"長さ: {hms(total)}（{length}）\n")
+    json.dump({"title": ep["yt_title"], "description": desc, "tags": ep["tags"], "publish": ep["publish"], "total_sec": round(total),
+               "narration_sec": round(narr_sec), "kind": "compile", "chapters": [[round(s), n] for s, n in chapters]},
+              open(f"{d}/upload.json", "w"), ensure_ascii=False, indent=1)
+    done = {"built": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "files": ["main.mp4", "thumbnail.png"], "total": hms(total)}
+    if release:
+        tag = f"neochi-{slug}"
+        subprocess.run(["gh", "release", "delete", tag, "-y", "--cleanup-tag"], check=False)
+        sh("gh", "release", "create", tag, f"{out}/main.mp4", f"{out}/thumbnail.png", "--title", f"寝落ち書房 {title}（{ep['publish']}公開分）", "--notes-file", f"{d}/upload.md")
+    json.dump(done, open(f"{d}/done.json", "w"), ensure_ascii=False, indent=1)
+    return True
+
+
 def sample():
     """試し聞き: youtube/neochi/samples/<名前>.txt（1行1文）を、本番と同じ声・同じ直しで mp3 にする（<名前>.mp3）。
     すでに mp3 があって txt より新しいものは作らない。"""
@@ -1401,6 +1482,12 @@ def auto():
         try:
             if os.path.exists(f"{d}/request.json") and not os.path.exists(f"{d}/source.txt"):
                 log("== 本文を取る:", name); step_fetch(d)
+            if os.path.exists(f"{d}/episode.json") and not os.path.exists(f"{d}/done.json") and json.load(open(f"{d}/episode.json")).get("kind") == "compile":
+                if built >= 1:
+                    more = more or all(os.path.exists(f"{ROOT}/{p}/done.json") for p in json.load(open(f"{d}/episode.json"))["parts"]); continue
+                if os.path.exists(f"{d}/thumb_ok"):
+                    log("== まとめ版:", name); built += 1 if step_compile(d) else 0
+                continue
             if os.path.exists(f"{d}/episode.json") and os.path.exists(f"{d}/script.txt") and not os.path.exists(f"{d}/done.json"):
                 if not yomi_checked(d):
                     y = f"{d}/yomi.md"
