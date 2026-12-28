@@ -753,5 +753,40 @@
   "surface": "坂本",
   "pronunciation": "サカモト",
   "accent_type": 0
+ },
+ {
+  "surface": "ざざん",
+  "pronunciation": "ザザン",
+  "accent_type": 2
+ },
+ {
+  "surface": "ちゃぷちゃぷ",
+  "pronunciation": "チャプチャプ",
+  "accent_type": 1
+ },
+ {
+  "surface": "お米",
+  "pronunciation": "オコメ",
+  "accent_type": 2
+ },
+ {
+  "surface": "きつね色",
+  "pronunciation": "キツネイロ",
+  "accent_type": 0
+ },
+ {
+  "surface": "はちみつ色",
+  "pronunciation": "ハチミツイロ",
+  "accent_type": 0
+ },
+ {
+  "surface": "あかね色",
+  "pronunciation": "アカネイロ",
+  "accent_type": 0
+ },
+ {
+  "surface": "市場",
+  "pronunciation": "イチバ",
+  "accent_type": 1
  }
 ]
