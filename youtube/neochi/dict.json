@@ -1328,5 +1328,30 @@
   "surface": "一足のぞうり",
   "pronunciation": "イッソクノゾウリ",
   "accent_type": 6
+ },
+ {
+  "surface": "半分こ",
+  "pronunciation": "ハンブンコ",
+  "accent_type": 0
+ },
+ {
+  "surface": "福島正則",
+  "pronunciation": "フクシママサノリ",
+  "accent_type": 6
+ },
+ {
+  "surface": "従一位",
+  "pronunciation": "ジュイチイ",
+  "accent_type": 2
+ },
+ {
+  "surface": "淀の方",
+  "pronunciation": "ヨドノカタ",
+  "accent_type": 4
+ },
+ {
+  "surface": "高台寺",
+  "pronunciation": "コウダイジ",
+  "accent_type": 0
  }
 ]
