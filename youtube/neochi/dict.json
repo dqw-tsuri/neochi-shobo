@@ -923,5 +923,35 @@
   "surface": "推歩",
   "pronunciation": "スイホ",
   "accent_type": 1
+ },
+ {
+  "surface": "番頭",
+  "pronunciation": "バントウ",
+  "accent_type": 1
+ },
+ {
+  "surface": "米俵",
+  "pronunciation": "コメダワラ",
+  "accent_type": 3
+ },
+ {
+  "surface": "宗平",
+  "pronunciation": "ソウヘイ",
+  "accent_type": 0
+ },
+ {
+  "surface": "五島",
+  "pronunciation": "ゴトウ",
+  "accent_type": 1
+ },
+ {
+  "surface": "うすべに色",
+  "pronunciation": "ウスベニイロ",
+  "accent_type": 0
+ },
+ {
+  "surface": "伊能忠敬",
+  "pronunciation": "イノウタダタカ",
+  "accent_type": 5
  }
 ]
