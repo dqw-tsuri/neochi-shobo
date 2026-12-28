@@ -1,0 +1,103 @@
+{
+ "kind": "original",
+ "series": "寝ながら聴ける戦国の生涯",
+ "title": "豊臣秀吉、草履とりから天下人になった人",
+ "publish": "2027-02-06",
+ "publish_time": "20:00",
+ "publish_at": "2027-02-06T20:00:00+09:00",
+ "short_at": "2027-02-09 20:00",
+ "total_min": 120,
+ "art_characters": "Hideyoshi: a small, slim Japanese man of the Sengoku period with a cheerful lively face, bright round eyes and a warm smile; as a young man he has a simple black topknot and a worn brown short kimono; in his forties he wears a dark blue samurai robe; in old age he has a gray topknot, a thin gray beard, deep smile lines and a gold and deep red robe. Nene: his wife, a gentle Japanese woman with long black hair tied low behind her back, soft kind eyes, pale peach kimono (gray hair and a quiet purple kimono when old). Nobunaga: a tall, sharp-faced samurai lord with a black topknot, thin mustache and a dark red cloak. Naka: Hideyoshi's mother, a small elderly farm woman, white hair, tanned wrinkled face, plain cotton kimono. All clothing, buildings and tools are historical 16th-century Japan. Plain cloth and banners with no crests or symbols. No blood, no fighting shown.",
+ "thumb_scene": "Old Hideyoshi in a gold and deep red robe standing on the high balcony of a grand Japanese castle at night, softly looking down at a pair of small worn-out straw sandals held in both hands, moonlight and warm lantern light on his gentle face, the lights of a wide castle town far below",
+ "art_scenes": [
+  "Evening in a small 16th-century farm village, Hideyoshi as a poor boy of about eight and his young mother Naka walking home between rice fields, a little thatched house with a warm light ahead",
+  "Hideyoshi as a teenager walking alone on a long country road at dawn with a tiny cloth bundle on his back, looking back once at his far away village",
+  "Young Hideyoshi in a worn brown kimono carrying two buckets of water across the wide courtyard of a castle early in the morning, smiling though he is out of breath",
+  "A snowy night before dawn, young Hideyoshi sitting alone at the wooden entrance of a castle hall, holding a pair of straw sandals inside the chest of his kimono to keep them warm, his breath white",
+  "Snowy dawn at the same entrance, Nobunaga in his dark red cloak stepping into the warm sandals and looking down in surprise, young Hideyoshi bowing low on the ground",
+  "A humble little wooden house at night, young Hideyoshi and young Nene sitting side by side on thin straw mats for their simple wedding, sharing small cups, one candle between them",
+  "Night at a castle wall under repair, Hideyoshi with rolled-up sleeves cheering on workers who carry stones and timber by the light of many lanterns",
+  "A misty mountain forest path at night, Hideyoshi walking last behind a long line of tired soldiers with torches, looking back to make sure everyone is safe",
+  "Bright morning at a new white castle beside a huge calm lake, Hideyoshi in his dark blue robe proudly showing it to Nene and his old mother Naka",
+  "A rainy night in a military camp tent, Hideyoshi on his knees holding an opened letter, his head bowed in deep grief, one oil lamp flickering",
+  "Night, a very long line of men with torches hurrying along a coastal road under a clearing sky, Hideyoshi on horseback leading them, moonlight on the sea",
+  "Quiet dawn on a hilltop, Hideyoshi standing alone with his back to us, looking over a wide misty plain and a river, thinking of his lord",
+  "A giant castle being built on a hill, countless workers pulling a huge stone with ropes, wooden scaffolding rising, Hideyoshi watching with wide happy eyes",
+  "A solemn palace hall with polished wooden floors and bamboo blinds, Hideyoshi in formal black court robes and a tall black court cap bowing deeply",
+  "Autumn day in a pine grove by a shrine, a large open-air tea gathering with farmers, merchants and samurai sitting together on mats, Hideyoshi laughing as he offers a bowl of tea to an old farmer",
+  "Evening on a castle veranda, Hideyoshi with a graying topknot sitting close to his very old mother Naka and holding her wrinkled hand, both looking at the sunset",
+  "Spring, old Hideyoshi walking slowly under hundreds of cherry trees in full bloom, holding the hand of a little boy of about five, old Nene smiling beside them, petals falling",
+  "A quiet night in a castle room, old Hideyoshi lying in soft bedding with a peaceful face, Nene sitting beside him, a pair of old straw sandals placed near the open sliding door, the full moon outside"
+ ],
+ "thumb_catch": "豊臣秀吉、草履とりから、天下人へ",
+ "thumb_size": 88,
+ "thumb_avoid": [
+  [
+   915,
+   180,
+   1045,
+   355
+  ]
+ ],
+ "title_say": "豊臣秀吉、ぞうりとりから天下人になった人",
+ "image_prompt": "Old Hideyoshi in a gold and deep red robe standing on the high balcony of a grand Japanese castle at night, softly looking down at a pair of small worn-out straw sandals held in both hands, moonlight and warm lantern light on his gentle face, the lights of a wide castle town far below",
+ "art_chapters": [
+  "^",
+  "まだ暗いうちに、日吉は",
+  "朝は、まだ星が出ているうちに",
+  "その冬の、ある夜のことでした",
+  "東の空が、うっすらと青くなって",
+  "永禄四年の八月",
+  "夜になっても、工事は",
+  "山の中の細い道です",
+  "春の朝、秀吉は、ねねと",
+  "六月三日の夜",
+  "夜になると、雨雲が",
+  "秀吉は、ひとりで、丘の上に",
+  "秀吉は、大坂にお城を",
+  "天正十三年、七月",
+  "その日は、すっきりと晴れた",
+  "そのころのある夕方のこと",
+  "朝、目をさますと、しょうじが",
+  "八月のある夜"
+ ],
+ "art_extra": [
+  [
+   1,
+   "お母さんの部屋は、きちんと"
+  ],
+  [
+   1,
+   "目のうらに田んぼが見えます"
+  ],
+  [
+   18,
+   "月は、しずかに庭をてらして"
+  ]
+ ],
+ "intro": "田んぼのまんなかの小さな家に生まれた男の子が、殿さまのぞうりを胸であたためた夜から、日本でいちばん高いところまでのぼっていきます。豊臣秀吉。人を笑わせるのが得意で、泣き虫で、お母さんが大好きな人でした。わらの上の祝言も、信長との別れも、桜の山のさいごの春も。いつもそのそばにあった、一足の小さなぞうりの物語です。※史実をもとに、会話や場面には創作をまじえています。",
+ "hook": "雪の夜、殿さまのぞうりを胸にだいた若者は、冬の朝の、お母さんの手を思いだしていました。",
+ "question": "寒い朝に、あなたの足もとを、あたためてくれたのは、だれでしたか？",
+ "ending_line": "今夜は、あなたの足もとにも、だれかのぬくもりが、そっと、とどきますように。",
+ "yt_title": "【寝ながら聴く2時間】母がふところで温めてくれたぞうりを、天下人は忘れなかった。豊臣秀吉の生涯｜戦国の生涯｜睡眠導入・朗読｜寝落ち書房",
+ "short_title": "雪の夜、殿のぞうりを胸で温めた若者。それは母が毎朝してくれたことだった #豊臣秀吉 #泣ける話 #寝落ち書房",
+ "tags": [
+  "寝ながら聴く",
+  "睡眠導入",
+  "朗読",
+  "睡眠朗読",
+  "寝落ち",
+  "豊臣秀吉",
+  "織田信長",
+  "ねね",
+  "戦国時代",
+  "歴史",
+  "戦国の生涯",
+  "母と子",
+  "泣ける話",
+  "感動する話",
+  "睡眠用",
+  "波の音",
+  "寝落ち書房"
+ ]
+}

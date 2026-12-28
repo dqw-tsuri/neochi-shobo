@@ -1223,5 +1223,80 @@
   "surface": "だいき",
   "pronunciation": "ダイキ",
   "accent_type": 1
+ },
+ {
+  "surface": "日吉",
+  "pronunciation": "ヒヨシ",
+  "accent_type": 0
+ },
+ {
+  "surface": "藤吉郎",
+  "pronunciation": "トウキチロウ",
+  "accent_type": 3
+ },
+ {
+  "surface": "小一郎",
+  "pronunciation": "コイチロウ",
+  "accent_type": 2
+ },
+ {
+  "surface": "ねね",
+  "pronunciation": "ネネ",
+  "accent_type": 1
+ },
+ {
+  "surface": "清洲",
+  "pronunciation": "キヨス",
+  "accent_type": 1
+ },
+ {
+  "surface": "長浜",
+  "pronunciation": "ナガハマ",
+  "accent_type": 0
+ },
+ {
+  "surface": "羽柴",
+  "pronunciation": "ハシバ",
+  "accent_type": 1
+ },
+ {
+  "surface": "秀長",
+  "pronunciation": "ヒデナガ",
+  "accent_type": 2
+ },
+ {
+  "surface": "名護屋",
+  "pronunciation": "ナゴヤ",
+  "accent_type": 1
+ },
+ {
+  "surface": "官兵衛",
+  "pronunciation": "カンベエ",
+  "accent_type": 1
+ },
+ {
+  "surface": "醍醐寺",
+  "pronunciation": "ダイゴジ",
+  "accent_type": 0
+ },
+ {
+  "surface": "秀頼",
+  "pronunciation": "ヒデヨリ",
+  "accent_type": 2
+ },
+ {
+  "surface": "鶴松",
+  "pronunciation": "ツルマツ",
+  "accent_type": 2
+ },
+ {
+  "surface": "大坂",
+  "pronunciation": "オオサカ",
+  "accent_type": 0
+ },
+ {
+  "surface": "浅井長政",
+  "pronunciation": "アザイナガマサ",
+  "accent_type": 4
  }
 ]
