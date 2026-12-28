@@ -31,5 +31,27 @@
   "Ayumi's 100th birthday party, the whole family around a cake with candles, Ayumi laughing",
   "Night, a peaceful bedroom with moonlight, Toa (65) holding Ayumi's hand as she sleeps with a gentle smile",
   "Spring morning, Toa, Koharu and the little great-grandchild under the same cherry tree from the wedding, petals falling, warm sunlight"
- ]
+ ],
+ "thumb_catch": "百歳の母へ、娘からの、ありがとう",
+ "thumb_avoid": [
+  [
+   775,
+   293,
+   875,
+   412
+  ],
+  [
+   914,
+   149,
+   994,
+   224
+  ],
+  [
+   984,
+   234,
+   1074,
+   338
+  ]
+ ],
+ "thumb_light": true
 }

@@ -31,5 +31,21 @@
   "Bridal shop, Toa trying on a white wedding dress, Ayumi in tears and clapping",
   "The night before the wedding, Ayumi and Toa (28) sitting side by side on the bed looking at an old photo album",
   "Wedding reception, Toa reading a letter to her parents, Ayumi and Yudai crying and holding hands"
- ]
+ ],
+ "thumb_catch": "反抗期の娘が、花嫁になる日",
+ "thumb_avoid": [
+  [
+   795,
+   149,
+   920,
+   318
+  ],
+  [
+   934,
+   209,
+   1039,
+   338
+  ]
+ ],
+ "thumb_light": true
 }

@@ -31,5 +31,21 @@
   "Sunset on a riverbank, Toa (9) crying after a fight with a friend, Ayumi sitting next to her and listening",
   "School sports day, Toa (10) running hard in a race, Ayumi jumping and cheering, Yudai filming with a camera",
   "Elementary graduation under cherry blossoms, Toa (12) handing Ayumi a plain envelope letter, Ayumi crying and smiling"
- ]
+ ],
+ "thumb_catch": "三年待って、三十五歳で、会えた娘",
+ "thumb_avoid": [
+  [
+   686,
+   139,
+   855,
+   323
+  ],
+  [
+   875,
+   224,
+   1009,
+   378
+  ]
+ ],
+ "thumb_light": true
 }
