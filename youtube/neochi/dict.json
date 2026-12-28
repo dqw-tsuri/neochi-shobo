@@ -1193,5 +1193,20 @@
   "surface": "桜色",
   "pronunciation": "サクライロ",
   "accent_type": 0
+ },
+ {
+  "surface": "こはる",
+  "pronunciation": "コハル",
+  "accent_type": 1
+ },
+ {
+  "surface": "ゆうた",
+  "pronunciation": "ユウタ",
+  "accent_type": 1
+ },
+ {
+  "surface": "歯ごたえ",
+  "pronunciation": "ハゴタエ",
+  "accent_type": 2
  }
 ]
