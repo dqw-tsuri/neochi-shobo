@@ -39,6 +39,9 @@ def check(d):
     need(not cut, f"1行＝1文（文の途中で行を切っていない） {cut[:3]}")
     man = [l for l in body if re.search(r"〔", re.sub(r"^(〔(男|静|緊|哀|余|嬉|驚)〕)+", "", l))]
     need(not man, f"〔男〕〔静〕などの印は行の頭だけ・決まった印だけ {man[:1]}")
+    # 2026/12/29 ボス: ひらがなを「ー」でのばす（なーにー・ただいまー）と雑音が出る → 「なあに」「ただいま」と書く。カタカナ語（カレー）はよい
+    nobashi = [l for l in body if re.search(r"[ぁ-ゖ]ー", l)]
+    need(not nobashi, f"ひらがなを「ー」でのばしていない（なーにー→なあに） {nobashi[:2]}")
     need("〓" not in text, "外字の目印（〓）がない")
     need("**" not in text and "#" not in text, "記号（** や #）がない")
     if new and ep.get("total_min", 60) >= 110:
