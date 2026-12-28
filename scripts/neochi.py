@@ -607,7 +607,7 @@ def wrap_title(dr, title, font, width):
     return lines
 
 
-def thumbnail(art, out, title, author, avoid=None, strict=False):
+def thumbnail(art, out, title, author, avoid=None, strict=False, fixed=None):
     """サムネ。avoid＝文字をのせてはいけない四角（人の顔など。1280x720の座標 [x1,y1,x2,y2] のリスト）。
     strict＝キャッチ用。「、」で切った1つずつが1行に収まらないとき、言葉の途中で改行せずに止める（2026/12/5 ボス）。"""
     from PIL import Image, ImageDraw, ImageFont
@@ -622,6 +622,8 @@ def thumbnail(art, out, title, author, avoid=None, strict=False):
     parts = re.split(r"(?<=、)", title)
     size = 132 if len(title) <= 5 else 112 if len(title) <= 7 else 100
     sub = 54
+    if fixed:  # 2026/12/28 ボス「文字とか幅とか絶対にズレないように」: 全部の回で同じ大きさ・同じ位置にする
+        size, sub = fixed, 46
 
     def layout(size, sub):
         f1 = ImageFont.truetype(FONT_SERIF, size, index=0)
@@ -646,7 +648,7 @@ def thumbnail(art, out, title, author, avoid=None, strict=False):
         f1, f2, lines, boxes, sy = layout(size, sub)
         if not bad(boxes, lines, f1):
             break
-        if size <= 64:
+        if size <= 64 or fixed:
             raise ValueError(f"サムネのキャッチが収まらない・顔にかかる: {title}（短くするか、2つに分けて）")
         size -= 4
         sub = max(40, int(size * 0.55))
@@ -1052,8 +1054,10 @@ def step_build(d, release=True):
             fallback_art(sea, 1920, 1080, seed=7)
     if ep.get("thumb_catch"):  # 2026/11/30 ボス: 文字の形は今までのまま、大きい文字を作品名ではなくキャッチにする（下に作品名）
         sub = f"{author}「{title}」" if ep.get("kind") != "original" else f"「{title}」"
+        if ep.get("series"):  # 2026/12/28: サムネの下の行はシリーズ名（全部の回で同じ長さ・同じ位置）
+            sub = f"寝落ち書房｜{ep['series']}" if len(ep["series"]) <= 9 else ep["series"]
         thumbnail(owner_file(d, "thumb") or art, f"{out}/thumbnail.png", ep["thumb_catch"], sub,
-                  avoid=ep.get("thumb_avoid"), strict=True)
+                  avoid=ep.get("thumb_avoid"), strict=True, fixed=ep.get("thumb_size"))
         short_thumb(owner_file(d, "thumb") or art, f"{out}/short_thumb.png", ep["thumb_catch"], sub,
                     length=length, focus=ep.get("short_focus", 0.5))
     else:

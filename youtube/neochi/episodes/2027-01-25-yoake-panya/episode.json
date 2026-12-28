@@ -28,5 +28,15 @@
   "Mr. Tokuda biting into the round bun with tears and a smile, Ren watching nervously, Haruka and Yoko smiling",
   "Sunrise, Ren, Mr. Tokuda, Haruka, Yoko, Michiko and Mrs. Hara sharing buns and coffee at a small table outside the bakery",
   "Dawn, a wide quiet view of the city, the bakery's warm light on the corner, a green taxi passing, the hospital windows in the distance"
- ]
+ ],
+ "thumb_catch": "毎朝とどく、ふしぎな手紙",
+ "thumb_avoid": [
+  [
+   740,
+   140,
+   980,
+   420
+  ]
+ ],
+ "thumb_size": 88
 }

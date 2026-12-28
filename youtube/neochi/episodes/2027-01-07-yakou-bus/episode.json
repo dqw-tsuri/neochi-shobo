@@ -28,5 +28,15 @@
   "Evening, Shigeo stepping off a local bus at the harbor, awkwardly holding a soft red-brown scarf in his hands, looking around",
   "Sunset on the seawall, Shigeo and Kazuko sitting side by side, he gently puts the red-brown scarf around her neck, her eyes wet and smiling",
   "Night, two middle-aged brothers in dark coats standing far apart in front of a dark empty old house on a hill, not looking at each other, the diner's lantern glowing far below"
- ]
+ ],
+ "thumb_catch": "置き手紙ひとつ、六十歳の夜行バス",
+ "thumb_avoid": [
+  [
+   830,
+   240,
+   1000,
+   420
+  ]
+ ],
+ "thumb_size": 88
 }

@@ -28,5 +28,15 @@
   "Oei painting alone at night by lantern light, her face calm and serious",
   "Dawn light, very old Hokusai lying on his futon smiling, holding a brush in his thin hand, Oei sitting beside him",
   "Dawn, a quiet view of Mount Fuji over the sea with gentle waves and a single small boat"
- ]
+ ],
+ "thumb_catch": "葛飾北斎、九十歳まで、描きつづけた",
+ "thumb_avoid": [
+  [
+   880,
+   140,
+   1100,
+   360
+  ]
+ ],
+ "thumb_size": 88
 }

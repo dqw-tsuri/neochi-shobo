@@ -28,5 +28,21 @@
   "Dawn on the hospital rooftop, Haruka and Michiko holding paper cups and watching the sunrise over the city",
   "Morning, Haruka walking along a street holding the hand-drawn card, the warm lights of a tiny bakery ahead",
   "Before dawn, a young baker in a white cap and apron pulling up the shutter of a tiny bakery and finding a small envelope tucked into it"
- ]
+ ],
+ "thumb_catch": "辞表を胸に、夜勤の夜、眠れない老人",
+ "thumb_avoid": [
+  [
+   625,
+   175,
+   790,
+   335
+  ],
+  [
+   960,
+   200,
+   1110,
+   340
+  ]
+ ],
+ "thumb_size": 88
 }

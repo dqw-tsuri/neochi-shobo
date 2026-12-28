@@ -28,5 +28,15 @@
   "Sunset at the seawall, Kenji talking on his phone with a soft smile, the orange sea behind him",
   "Before dawn, Kenji alone hanging the dark blue noren at the diner door and lighting the paper lantern, the first light on the sea",
   "The first morning bus stopping by the harbor, a woman around sixty with a small suitcase stepping off and looking toward the lit diner"
- ]
+ ],
+ "thumb_catch": "五十五歳、会社をやめて、海辺の食堂へ",
+ "thumb_avoid": [
+  [
+   960,
+   120,
+   1200,
+   320
+  ]
+ ],
+ "thumb_size": 88
 }

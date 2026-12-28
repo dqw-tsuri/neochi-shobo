@@ -1,7 +1,7 @@
 {
  "kind": "original",
  "series": "50歳からの挑戦｜偉人の後半生",
- "title": "伊能忠敬、五十歳から歩きはじめた人",
+ "title": "伊能忠敬、五十五歳から日本を測った人",
  "publish": "2027-01-13",
  "publish_time": "20:00",
  "publish_at": "2027-01-13T20:00:00+09:00",
@@ -28,5 +28,15 @@
   "Night, old Tadataka sitting alone on a veranda looking at the full moon, a peaceful smile",
   "Students kneeling around a giant hand-drawn map of the Japanese coastline spread across the floor of a large hall, finishing it with brushes",
   "Dawn light on a huge finished map of the Japanese islands spread out on the floor, a pair of old worn straw sandals placed beside it"
- ]
+ ],
+ "thumb_catch": "伊能忠敬、五十五歳から、日本を歩いた",
+ "thumb_avoid": [
+  [
+   880,
+   230,
+   1000,
+   380
+  ]
+ ],
+ "thumb_size": 88
 }

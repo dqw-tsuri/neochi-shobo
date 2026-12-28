@@ -28,5 +28,21 @@
   "Afternoon on the veranda of the house, the brothers with Kenji, Tomi, Kazuko, Shigeo and Sachiko drinking tea and eating mandarins, the sea below",
   "Sunset, the two brothers sitting together in the small boat on the shore, shoulders touching, the orange sea behind them",
   "Dawn, a wide view of the whole little seaside town, the diner's lantern lit by the harbor, the house on the hill with warm windows, a bus coming along the coast road"
- ]
+ ],
+ "thumb_catch": "仲たがいの兄弟、母がのこした手紙",
+ "thumb_avoid": [
+  [
+   880,
+   330,
+   1050,
+   500
+  ],
+  [
+   1150,
+   330,
+   1300,
+   480
+  ]
+ ],
+ "thumb_size": 88
 }

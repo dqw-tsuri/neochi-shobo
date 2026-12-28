@@ -28,5 +28,21 @@
   "Dawn, Yoko's taxi crossing an empty river bridge toward the sunrise, Yoko smiling",
   "Morning in Yoko's small apartment, Yoko asleep on the sofa in her vest, the round sweet bun on the table in soft sunlight",
   "Night, the lit entrance of a city hospital, a young night-shift nurse looking out of an upstairs window, Yoko's green taxi parked below"
- ]
+ ],
+ "thumb_catch": "深夜二時、空き地へ行く客",
+ "thumb_avoid": [
+  [
+   620,
+   400,
+   800,
+   580
+  ],
+  [
+   1000,
+   450,
+   1150,
+   600
+  ]
+ ],
+ "thumb_size": 88
 }

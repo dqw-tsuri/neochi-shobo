@@ -28,5 +28,15 @@
   "Very old Tomitaro looking at a dandelion through a magnifying glass in his garden, small grandchildren watching curiously",
   "Night, very old Tomitaro sleeping peacefully in a room full of pressed plant specimens, moonlight through the window",
   "Dawn, a quiet mountain meadow full of small wildflowers and bamboo grass, sparkling morning dew"
- ]
+ ],
+ "thumb_catch": "牧野富太郎、小学校中退から、植物学者へ",
+ "thumb_avoid": [
+  [
+   900,
+   140,
+   1100,
+   330
+  ]
+ ],
+ "thumb_size": 88
 }
