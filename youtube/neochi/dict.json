@@ -688,5 +688,45 @@
   "pronunciation": "トア",
   "accent_type": 1,
   "word_type": "PROPER_NOUN"
+ },
+ {
+  "surface": "とみ食堂",
+  "pronunciation": "トミショクドウ",
+  "accent_type": 3
+ },
+ {
+  "surface": "灯り",
+  "pronunciation": "アカリ",
+  "accent_type": 0
+ },
+ {
+  "surface": "オレンジ色",
+  "pronunciation": "オレンジイロ",
+  "accent_type": 0
+ },
+ {
+  "surface": "晴美",
+  "pronunciation": "ハルミ",
+  "accent_type": 1
+ },
+ {
+  "surface": "みそ煮",
+  "pronunciation": "ミソニ",
+  "accent_type": 0
+ },
+ {
+  "surface": "おかわり",
+  "pronunciation": "オカワリ",
+  "accent_type": 2
+ },
+ {
+  "surface": "くすくす",
+  "pronunciation": "クスクス",
+  "accent_type": 1
+ },
+ {
+  "surface": "煮魚",
+  "pronunciation": "ニザカナ",
+  "accent_type": 2
  }
 ]
