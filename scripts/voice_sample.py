@@ -20,7 +20,7 @@ def make(name, smooth):
     if not smooth:
         N.JUMP_UP, N.END_UP, N.ASK_UP = 9, 9, 9
     else:
-        N.JUMP_UP, N.END_UP, N.ASK_UP = 0.10, 0.06, 0.12
+        N.JUMP_UP, N.END_UP, N.ASK_UP = 0.28, 0.06, 0.12
     pcm = N.silence(0.4) + N.synth_all(LINES, workers=2)
     N.write_wav("/tmp/s.wav", pcm)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "/tmp/s.wav", "-b:a", "160k", f"samples/{name}.mp3"], check=True)
