@@ -1,0 +1,120 @@
+{
+ "kind": "original",
+ "series": "真夜中にはたらく人たち",
+ "title": "夜勤の看護師と、眠れないおじいさん",
+ "publish": "2027-01-23",
+ "publish_time": "20:00",
+ "publish_at": "2027-01-23T20:00:00+09:00",
+ "short_at": "2027-01-26 20:00",
+ "total_min": 120,
+ "art_characters": "Haruka: a Japanese nurse of about twenty-eight, dark hair in a short ponytail, light blue nurse scrubs with a navy cardigan at night, kind but tired eyes. Michiko: a senior Japanese nurse of about fifty-five, short dark hair with gray, navy scrubs, reading glasses pushed up on her head, warm strong smile. Mr. Tokuda: a thin Japanese old man of about eighty-five, white hair, gentle face, light hospital pajamas with a gray cardigan. Yoko: a Japanese woman taxi driver of about fifty-six, short neat dark hair, white shirt and dark navy vest. A calm, clean modern Japanese city hospital at night, nothing frightening or medical-graphic.",
+ "thumb_scene": "Night, a quiet hospital room lit only by a small lamp, the nurse Haruka sitting on a chair beside the bed listening with a soft smile, the old man Mr. Tokuda sitting up and gently showing the round shape of a bun with his hands, city lights through the window",
+ "art_scenes": [
+  "Evening, Haruka walking into the staff entrance of a city hospital under a streetlight, her breath white in the cold",
+  "A dim night nurse station, Haruka and senior nurse Michiko checking records on a computer screen",
+  "Haruka walking down a long quiet hospital corridor at night with a small flashlight, soft night lights along the floor",
+  "Three in the morning in a dim break room, Haruka standing at a vending machine with her eyes closed, very tired",
+  "Haruka finding Mr. Tokuda awake, sitting on his bed by the window looking at the night city",
+  "Haruka sitting on a chair beside his bed, Mr. Tokuda telling a story and showing the round shape of a bun with his hands",
+  "Dawn, Haruka alone at her locker holding a white envelope, a sad thoughtful face",
+  "Morning, Haruka on a bus going home, her head against the window, the sunrise outside",
+  "The next night in the hospital lobby, Yoko the taxi driver handing Haruka a paper bag and talking kindly",
+  "Two in the morning at the nurse station, Michiko sharing tea from a thermos and a rice ball with Haruka, both laughing softly",
+  "A busy moment at night, Haruka and another nurse walking quickly down the corridor, small call lights glowing",
+  "After the busy moment, Haruka sitting on the corridor floor against the wall, Michiko crouching and holding out her hand",
+  "Mr. Tokuda at a small bedside table drawing with a pencil, a hand-drawn card with pictures of a round bun",
+  "Night at a hospital window, Haruka and Mr. Tokuda looking far across the dark town at one small lit window",
+  "Haruka at her locker tearing the white envelope in half, a small brave smile",
+  "Dawn on the hospital rooftop, Haruka and Michiko holding paper cups and watching the sunrise over the city",
+  "Morning, Haruka walking along a street holding the hand-drawn card, the warm lights of a tiny bakery ahead",
+  "Before dawn, a young baker in a white cap and apron pulling up the shutter of a tiny bakery and finding a small envelope tucked into it"
+ ],
+ "thumb_catch": "辞表を胸に、夜勤の夜、眠れない老人",
+ "thumb_avoid": [
+  [
+   625,
+   175,
+   790,
+   335
+  ],
+  [
+   960,
+   200,
+   1110,
+   340
+  ]
+ ],
+ "thumb_size": 88,
+ "title_say": "夜勤の看護師と、眠れないおじいさん",
+ "image_prompt": "Night, a quiet hospital room lit only by a small lamp, the nurse Haruka sitting on a chair beside the bed listening with a soft smile, the old man Mr. Tokuda sitting up and gently showing the round shape of a bun with his hands, city lights through the window",
+ "intro": "市民病院の夜勤をして六年、二十八歳のはるかさん。だれの手もにぎれないまま走りまわる夜に疲れて、ポケットに退職願をしのばせています。そんな冬の夜、いちばんはしの病室で出会ったのは、夜中の二時になるとかならず起きている、もとパン屋のおじいさんでした。長い廊下にひびく足音が、だれかの子守歌になるまでの、あたたかな夜のおはなしです。",
+ "hook": "夜勤の看護師さんのポケットには、だれにも見せていない封筒が、はいっていました。",
+ "question": "あなたは今夜、だれかに、おつかれさまと言ってもらえましたか？",
+ "ending_line": "長い廊下の、小さな足音が、今夜も、あなたの眠りのそばを、そっと通っていきます。",
+ "yt_title": "【寝ながら聴く2時間】もうやめようと思った夜勤の夜。眠れないおじいさんと、二十一年前のおりがみのうさぎ｜真夜中にはたらく人たち｜睡眠導入・朗読｜寝落ち書房",
+ "short_title": "退職願をポケットに入れた看護師さん。先輩が見せてくれた、二十一年前の封筒 #泣ける話 #夜勤 #寝落ち書房",
+ "tags": [
+  "寝ながら聴く",
+  "睡眠導入",
+  "朗読",
+  "睡眠朗読",
+  "寝落ち",
+  "真夜中にはたらく人たち",
+  "看護師",
+  "夜勤",
+  "病院の夜",
+  "仕事に疲れた",
+  "泣ける話",
+  "心があたたまる話",
+  "感動する話",
+  "睡眠用",
+  "波の音",
+  "寝落ち書房"
+ ],
+ "art_chapters": [
+  "^",
+  "ナースステーションには",
+  "小さな懐中電灯を持って",
+  "休けい室の自動販売機",
+  "いちばんはしのお部屋から、ほんのり",
+  "はるかさんは、まどぎわのいす",
+  "朝の九時半",
+  "帰りのバスは",
+  "次の夜勤は二日あと",
+  "「はい、きょうの夜食",
+  "その夜が来たのは",
+  "はるかさんは、長い廊下のまんなか",
+  "お部屋のドアをあけると、冬の",
+  "その晩の二時",
+  "それから、はるかさんは、しわしわの",
+  "病院の屋上に出ると",
+  "その朝、はるかさんは、バスに",
+  "しばらくして、がらがらと"
+ ],
+ "art_extra": [
+  [
+   6,
+   "その夜の二時"
+  ],
+  [
+   5,
+   "ある晩は、奥さんの"
+  ],
+  [
+   13,
+   "帰るまえに"
+  ],
+  [
+   2,
+   "節分の晩には"
+  ],
+  [
+   17,
+   "角をまがると、小さなパン屋"
+  ],
+  [
+   3,
+   "大野先生は、ベッドの上で"
+  ]
+ ]
+}
