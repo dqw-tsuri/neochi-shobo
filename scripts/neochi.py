@@ -1348,7 +1348,8 @@ def step_build(d, release=True):
               open(f"{d}/upload.json", "w"), ensure_ascii=False, indent=1)
 
     done = {"built": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "files": ["main.mp4", "short.mp4", "thumbnail.png", "short_thumb.png"],
-            "total": hms(total), "art": ep.get("_art", "gemini")}
+            "total": hms(total), "art": ep.get("_art", "gemini"),
+            "yomi": script_hash(d)}  # どの読み（台本＋辞書）で作ったか。あとで辞書が増えた回を見つけるため
     if release:
         tag = f"neochi-{slug}"
         files = [f"{out}/main.mp4", f"{out}/short.mp4", f"{out}/thumbnail.png", f"{out}/short_thumb.png"]
