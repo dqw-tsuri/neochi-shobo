@@ -45,6 +45,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add youtube/neochi/
+          # 読みの表は yomi.yml だけが書く。組み立ての途中の古い表で、確認ずみの表を上書きしない（2026/12/29 秀吉の回で起きた）
+          git restore --staged --worktree -- 'youtube/neochi/episodes/*/yomi.md' || true
           git diff --cached --quiet || (git commit -m "寝落ち書房: 自動制作の結果" && for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && exit 0; sleep $((i*4)); done; exit 1)
       - name: まだ組み立てる回があれば、もう一度動く
         if: steps.make.outputs.more == 'true'
