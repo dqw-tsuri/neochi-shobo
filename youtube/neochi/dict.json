@@ -1408,5 +1408,15 @@
   "surface": "ここのつ",
   "pronunciation": "ココノツ",
   "accent_type": 2
+ },
+ {
+  "surface": "まいさん",
+  "pronunciation": "マイサン",
+  "accent_type": 1
+ },
+ {
+  "surface": "まいちゃん",
+  "pronunciation": "マイチャン",
+  "accent_type": 1
  }
 ]
