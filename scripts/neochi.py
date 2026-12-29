@@ -1380,6 +1380,8 @@ def step_compile(d, release=True):
     os.makedirs(out, exist_ok=True)
     opening, ending = frame_lines(ep)
     log("VOICEVOX:", vv_wait(), "/ 辞書", apply_dict(), "語")
+    if ep.get("voice_style"):   # つなぐ話が前の声（ささやき）で作ってある回は、あいだの声もそろえる（1/4 新年まとめ）
+        VOICES["narrator"] = (VOICES["narrator"][0], ep["voice_style"]); _SPK.clear()
     bridges = ep.get("bridges") or [None] * (len(parts) - 1)
     voice = lambda name, lines: (write_wav(f"{out}/{name}_raw.wav", synth_all(lines) + silence(2.5)),
                                  loudnorm(f"{out}/{name}_raw.wav", f"{out}/{name}.wav", -20))
@@ -1398,7 +1400,8 @@ def step_compile(d, release=True):
     for i, p in enumerate(parts):
         up = open(f"{ROOT}/{p}/upload.md").read()
         sec = lambda s: sum(int(x) * 60 ** k for k, x in enumerate(reversed(s.split(":"))))
-        a = sec(re.search(r"^([\d:]+) 本編「", up, re.M)[1]); b = sec(re.search(r"^([\d:]+) エンディング$", up, re.M)[1])
+        m = re.search(r"^([\d:]+) 本編「", up, re.M) or re.search(r"^[\d:]+ オープニング\n([\d:]+) ", up, re.M)   # 見出しのある前の回（1/1〜1/3）は、オープニングの次の章から
+        a = sec(m[1]); b = sec(re.search(r"^([\d:]+) エンディング$", up, re.M)[1])
         os.makedirs(f"{out}/p{i}", exist_ok=True)
         sh("gh", "release", "download", f"neochi-{p}", "-p", "main.mp4", "-D", f"{out}/p{i}", "--clobber")
         L = b - a   # 本文の前とうしろに2秒ずつ間があるので、秒の切り捨てでも声は切れない
