@@ -10,7 +10,7 @@ import os
 import re
 import sys
 
-NEW_RULES_FROM = "2027-01-05"   # 2027年の決まり（2時間・最後の5分は海・ショートは3日後）が効く最初の回
+NEW_RULES_FROM = "2027-01-04"   # 2027年の決まり（2時間・最後の5分は海・ショートは3日後）が効く最初の回
 
 
 # 前に見つけた読みまちがい（yomi.md のカナの形）。見つけたらここに足す
@@ -109,10 +109,10 @@ def check(d):
     need(os.path.exists(f"{d}/thumb.jpg") or os.path.exists(f"{d}/thumb.png"), "サムネの絵がある")
     if new:
         arts = [f for f in os.listdir(d) if re.fullmatch(r"art\d+\.(jpg|png)", f)]
-        need(len(arts) == 18, f"場面の絵が18枚（今 {len(arts)}枚）")
+        need(len(arts) >= 18, f"場面の絵が18枚以上（今 {len(arts)}枚）")
         ch = ep.get("art_chapters")
-        need(isinstance(ch, list) and len(ch) == 18, "art_chapters が18個（絵を替える場所）")
-        if isinstance(ch, list) and len(ch) == 18 and body:
+        need(isinstance(ch, list) and len(ch) == len(arts), "art_chapters が絵の枚数と同じ数（絵を替える場所）")
+        if isinstance(ch, list) and len(ch) == len(arts) and body:
             sys.path.insert(0, os.path.dirname(__file__))
             from neochi import art_marks
             try:   # 2026/12/29 見出しがない台本でも、絵が話の場面と合うように（等分にしない）

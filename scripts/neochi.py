@@ -1126,7 +1126,7 @@ def art_marks(ep, body):
 
 def step_build(d, release=True):
     ep = json.load(open(f"{d}/episode.json"))
-    if ep.get("publish", "") >= "2027-01-05":   # 2026/12/29 ボス「絶対忘れないプログラム」: 決まりを全部機械で確かめてから作る
+    if ep.get("publish", "") >= "2027-01-04":   # 2026/12/29 ボス「絶対忘れないプログラム」: 決まりを全部機械で確かめてから作る
         import preflight
         ng, _ = preflight.check(d)
         if ng:
