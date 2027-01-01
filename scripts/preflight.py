@@ -20,6 +20,18 @@ BAD_KANA = ["ハク'ジン", "ナナ'ヒャク", "ムナシ'", "ダレ'モワ", 
             "リ/トワレ", "ヤキ'/ソコ", "ジュウブンダケ", "ジュウブンホド", "ジュウブ'ン/ハ'ヤク", "カ'クオ/マガ", "モ'オ/イッコオ", "イイ'ジン", "イッコオダケ", "イッコオメ", "ホジョ'ワ", "チュ'ウカラ", "シル'ノニ", "カラ'/ガタ'イ", "クツ/シタ'", "/ニブン'", "ジャ'/マ'シ", "クチオエノ", "サクラショク", "ツギハ", "ナイ/デオク", "タ'ダ/イ'マ", "ジ'コク/ヒョ", "オ'ンサ", "ナタ/ナ'", "ダ'/モ'ン", "オオショク", "サン'モオ", "ジンガイ", "エ'ンガ/ワ'", "コシケ", "レ'ンジ/ハイ", "シンパイ'/ハイ", "ニワ/イッテ", "ニワ/イル", "ニワ'/イル", "ワ'/イルク", "ダ'イ/キク"]
 
 
+SHORT_OK_FROM = "2027-02-13"   # この日より後の回は、ショートのサムネのOK（short_ok）を本編のOKと別に取る
+
+
+def short_key(d):
+    """ショートのサムネの中身の印。絵・言葉・位置を変えると変わる（前のOKを使い回せない）。"""
+    import hashlib
+    ep = json.load(open(f"{d}/episode.json"))
+    f = next(f"{d}/thumb.{e}" for e in ("jpg", "png") if os.path.exists(f"{d}/thumb.{e}"))
+    v = [ep.get(k) for k in ("thumb_catch", "series", "thumb_size", "thumb_avoid", "short_focus", "thumb_light")]
+    return hashlib.sha1(open(f, "rb").read() + json.dumps(v, ensure_ascii=False).encode()).hexdigest()[:16]
+
+
 def check(d):
     ng, ok = [], []
 
@@ -28,6 +40,11 @@ def check(d):
 
     ep = json.load(open(f"{d}/episode.json"))
     new = ep.get("publish", "") >= NEW_RULES_FROM
+
+    # 2027/1/1 ボス「一度指示した内容を忘れるな」: 決まっていないことを残したまま進めない
+    oi = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "youtube/neochi/open_items.json")
+    left = [x.get("what") for x in json.load(open(oi))["items"]]
+    need(not left, f"ボスに決めてもらっていないことが残っていない {left}")
 
     if ep.get("kind") == "compile":   # まとめ版（3話をつなぐ・ショートなし）
         need(len(ep.get("parts", [])) == 3, "まとめ版は3話ぶん")
@@ -136,6 +153,11 @@ def check(d):
         except Exception as e:
             need(False, f"ショートのサムネがショート欄で切れる・作れない: {e}")
     need(os.path.exists(f"{d}/thumb_ok"), "サムネとショートのサムネをボスに見せてOKをもらった（thumb_ok）")
+
+    if ep.get("publish", "") > SHORT_OK_FROM and not ep.get("no_short"):   # 本編のOK（thumb_ok）をショートのOKの代わりにしない
+        so = f"{d}/short_ok"
+        need(os.path.exists(so) and open(so).read().strip() == short_key(d),
+             "ショートのサムネを、ショート欄の切り方の見本（short_sheet.py）でボスに見せてOKをもらった（short_ok）")
 
     # --- 説明・題 ---
     for k in ("title", "intro", "hook", "question", "ending_line", "yt_title", "short_title", "tags"):
