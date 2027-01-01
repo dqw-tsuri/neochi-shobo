@@ -20,7 +20,7 @@
 使い方: python scripts/neochi.py auto     （やることがあるフォルダを全部処理）
         python scripts/neochi.py selftest （声と絵なしで組み立てだけ試す）
 """
-import base64, concurrent.futures as cf, csv, io, json, math, os, re, subprocess, sys, time
+import base64, concurrent.futures as cf, csv, io, json, math, os, re, shutil, subprocess, sys, time
 import urllib.parse, urllib.request, urllib.error, wave, zipfile
 
 ROOT = "youtube/neochi/episodes"
@@ -825,7 +825,7 @@ def short_thumb(art, out, catch, sub, length="約60分", focus=0.5, light=False,
     edge = (70, 38, 22) if light else (8, 12, 30)
     src = Image.open(art).convert("RGB")
     # 上と下は無地（ぼかした絵だと、文字のうしろに人の形がにじむ）
-    bg = Image.new("RGB", (1080, 1920), (226, 196, 160) if light else (12, 18, 40))
+    bg = Image.new("RGB", (1080, 1920), (120, 70, 40) if light else (12, 18, 40))
     dr = ImageDraw.Draw(bg)
     lines = [x for x in re.split(r"(?<=、)", catch) if x]
     size = fixed or 96
@@ -881,6 +881,21 @@ def short_focus(ep):
     if not b:
         return 0.5
     return sum((x[0] + x[2]) / 2 for x in b) / len(b) / 1280
+
+
+SHORT_SAFE = (150, 1770)   # ショート欄は縦長の絵の上下150ずつを切って見せる（2027/1/1 ボスの画面で確認）
+
+
+def check_short_thumb(ep):
+    """ショート欄の切り方でも、文字が切れず、人の顔が入っているか。だめなら止める（2027/1/1 ボス「忘れないようにプログラムしておけ」）。"""
+    n = len([x for x in re.split(r"(?<=、)", ep["thumb_catch"]) if x])
+    size = ep.get("thumb_size") or 96
+    if 200 < SHORT_SAFE[0] + 20 or 200 + int(size * 1.2) * n + 14 + 50 > SHORT_SAFE[1]:
+        raise ValueError("ショートのサムネの文字が、ショート欄で切れる")
+    x0 = min(max(short_focus(ep) * 1280 - 360, 0), 560)
+    for b in ep.get("thumb_avoid") or []:
+        if b[0] < x0 - 1 or min(b[2], 1280) > x0 + 721:
+            raise ValueError(f"ショートのサムネで顔が切れる: {b}（episode.json の short_focus で位置を直す）")
 
 
 def make_wave(path, sec, seed=1):
@@ -1227,7 +1242,11 @@ def step_build(d, release=True):
         thumbnail(owner_file(d, "thumb") or art, f"{out}/thumbnail.png", title, author)
         short_thumb(owner_file(d, "thumb") or art, f"{out}/short_thumb.png", title, author,
                     length=length, focus=ep.get("short_focus", 0.5))
-    short_frame(owner_file(d, "short") or owner_file(d, "thumb") or art, f"{out}/short.png", title, author, tall=bool(owner_file(d, "short")), length=length)
+    if ep.get("thumb_catch"):   # 2027/1/1: 動画の画面も縦長のサムネと同じにする（YouTubeが画面のほうを出しても、文字が切れない）
+        check_short_thumb(ep)
+        shutil.copy(f"{out}/short_thumb.png", f"{out}/short.png")
+    else:
+        short_frame(owner_file(d, "short") or owner_file(d, "thumb") or art, f"{out}/short.png", title, author, tall=bool(owner_file(d, "short")), length=length)
 
     # 本編 = オープニング（語り手の絵）→ 朗読（作品の絵を順に）→ エンディング（語り手の絵）→ 波の音（海の絵）
     narrator = next((f"{ASSETS}/narrator.{e}" for e in ("png", "jpg") if os.path.exists(f"{ASSETS}/narrator.{e}")), None)

@@ -121,6 +121,20 @@ def check(d):
                 need(m[0][1] == 0, "最初の絵は台本の1行目から")
             except SystemExit as e:
                 ng.append(str(e))
+    if ep.get("thumb_catch") and not ep.get("no_short"):
+        # 2027/1/1 ボス: ショートに横長のサムネを付けると、ショート欄で上の文字が切れて人が右に寄る。
+        # 必ず縦長（1080x1920）にして、ショート欄の切り方（上下150ずつ切れる）で文字も顔も入ることを、実際に作って確かめる
+        try:
+            import tempfile
+            import neochi as N
+            from PIL import Image
+            N.check_short_thumb(ep)
+            with tempfile.TemporaryDirectory() as t:
+                N.short_thumb(N.owner_file(d, "thumb"), f"{t}/s.png", ep["thumb_catch"], ep.get("series") or f"「{ep.get('title', '')}」",
+                              focus=N.short_focus(ep), light=ep.get("thumb_light", False), fixed=ep.get("thumb_size"))
+                need(Image.open(f"{t}/s.png").size == (1080, 1920), "ショートのサムネは縦長1080x1920で、ショート欄でも文字と顔が切れない")
+        except Exception as e:
+            need(False, f"ショートのサムネがショート欄で切れる・作れない: {e}")
     need(os.path.exists(f"{d}/thumb_ok"), "サムネとショートのサムネをボスに見せてOKをもらった（thumb_ok）")
 
     # --- 説明・題 ---
